@@ -4,56 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratório dos Testes de Hipótese — R no navegador</title>
-<meta name="description" content="O teste de hipótese em linguagem simples: 2.000 pesquisadores testam a mesma coisa num mundo cuja verdade você conhece. Quando não há efeito, 5% dizem que há; quando há, nem todos enxergam. Simulação com R rodando no navegador, inclusive no celular.">
-<style>
-  :root { color-scheme: light; --azul:#1a4f8b; --cinza:#f4f5f7; --borda:#d8dce2; --verde:#157347; --verm:#b02a37; }
-  * { box-sizing: border-box; }
-  body { background: #fff; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-         margin: 0; padding: 16px; max-width: 820px; margin-inline: auto;
-         color: #1c2430; line-height: 1.5; }
-  h1 { font-size: 1.3rem; color: var(--azul); margin-bottom: 4px; }
-  h2 { font-size: 1.02rem; color: var(--azul); margin: 22px 0 6px; }
-  .sub { color: #5a6573; font-size: .92rem; margin-top: 0; }
-  .chamada { border-left: 5px solid var(--azul); background: #eef3fa; padding: 12px 14px;
-             margin: 14px 0; font-size: 1.02rem; border-radius: 0 10px 10px 0; }
-  .chamada b { color: var(--azul); }
-  .chamada p { margin: 0; } .chamada p + p { margin-top: 8px; }
-  .nota { font-size: .92rem; color: #5a6573; margin: 8px 0; }
-  .ctl { font-size: .92rem; margin: 8px 0 4px; }
-  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
-  .opcoes button { border: 1px solid var(--borda); background: #fff; border-radius: 8px;
-                   padding: 9px 14px; font-size: 1rem; font-weight: 700; cursor: pointer;
-                   font-family: ui-monospace, Consolas, monospace; min-width: 64px; }
-  .opcoes button.texto { font-family: inherit; font-weight: 600; font-size: .9rem; }
-  .opcoes button.ativo { background: var(--azul); color: #fff; border-color: var(--azul); }
-  .previsao { font-size: .95rem; background: #fffbe8; border: 1px solid #e8ddb0;
-              border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
-  .botoes { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; align-items: center; }
-  .botoes button { border: 0; border-radius: 8px; padding: 12px 22px; font-size: 1rem;
-           font-weight: 600; cursor: pointer; }
-  #rodar { background: var(--azul); color: #fff; min-width: 140px; }
-  #rodar:disabled { background: #9fb3cb; cursor: wait; }
-  #resultado.desatualizado { opacity: .45; }
-  #aviso { font-size: .9rem; color: var(--verm); font-weight: 600; margin: 6px 0; min-height: 1.2em; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-  .card { border: 2px solid var(--borda); border-radius: 10px; padding: 10px 12px; }
-  .card h3 { margin: 0 0 4px; font-size: .9rem; }
-  .card .big { font-size: 1.7rem; font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-  .card.centro { border-color: var(--verde); } .card.centro h3 { color: var(--verde); }
-  .card.espalha { border-color: var(--azul); } .card.espalha h3 { color: var(--azul); }
-  .card .nota { font-size: .8rem; color: #5a6573; margin: 0; }
-  #verifica { font-size: .92rem; margin-top: 8px; }
-  #graficos canvas { width: 100%; height: auto; border: 1px solid var(--borda);
-                     border-radius: 10px; margin-top: 12px; background: #fff; display: block; }
-  details { margin-top: 12px; font-size: .88rem; }
-  details pre { background: #10151c; color: #d7e3f0; border-radius: 10px; padding: 12px;
-                font-size: .8rem; overflow-x: auto; white-space: pre-wrap; }
-  .box { background: var(--cinza); border: 1px solid var(--borda);
-         border-radius: 10px; padding: 12px; margin: 12px 0; font-size: .92rem; }
-  footer { color: #5a6573; font-size: .85rem; margin-top: 24px;
-           border-top: 1px solid var(--borda); padding-top: 12px; }
-  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-</style>
+<meta name="description" content="O teste de hipótese em linguagem simples: 1.000 pesquisadores testam, um de cada vez, a mesma coisa num mundo cujo efeito verdadeiro você escolhe. Veja os p-valores e os efeitos encontrados se juntarem. Simulação com R rodando no navegador, inclusive no celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="laboratorio.css">
@@ -70,45 +21,52 @@
 <p class="sub">Estatística. Esta página roda no navegador, inclusive no celular.</p>
 
 <div class="chamada">
-  <p><b>Todo teste estatístico erra, e quem o usa decide de antemão quanto.</b> Em linguagem
-  simples: um teste de hipótese pergunta se o que a amostra mostra pode ser só sorte. Quando não
-  há efeito nenhum, o teste ainda assim diz "há efeito" em 5 de cada 100 vezes: é o erro aceito
-  de antemão. Quando há efeito, a chance de o teste enxergá-lo depende do tamanho do efeito e do
-  tamanho da amostra.</p>
-  <p>Nesta página você conhece a verdade, manda 2.000 pesquisadores testar a mesma coisa e conta
-  quantos acertam.</p>
+  <p><b>Um teste de hipótese verifica se o que uma amostra mostra pode ter surgido só por acaso, no sorteio da amostra.</b>
+  Quando não há efeito nenhum, isto é, quando a média da população é zero, o teste ainda assim diz "há efeito" em uma parte das vezes, e quem faz o teste
+  escolhe essa parte de antemão: ela se chama nível do teste e costuma ser 5%. Quando há efeito, a chance de o
+  teste encontrá-lo depende do tamanho do efeito e do tamanho da amostra.</p>
+  <p>Nesta página você escolhe se o efeito existe e qual é o tamanho dele. Depois, 1.000 pesquisadores sorteiam
+  as suas amostras e fazem o teste, um de cada vez, sem saber o que você escolheu. Você conta quantos dizem
+  que há efeito.</p>
 </div>
 
-<p class="nota">Cada um dos 2.000 pesquisadores sorteia uma amostra de <b>n</b> valores e calcula
-um p-valor: a probabilidade de a amostra dele mostrar uma diferença tão grande quanto mostrou
-se, na verdade, não houvesse efeito nenhum. Quando o p-valor fica abaixo do nível escolhido, ele
-diz "há efeito".</p>
+<p class="nota">Cada pesquisador sorteia <b>n</b> valores da população e calcula duas coisas. A primeira é a média
+dos valores, que é o efeito que ele encontrou. A segunda é o p-valor: a probabilidade de uma amostra mostrar um
+efeito tão longe de zero quanto o dele, ou mais longe, se na verdade não houvesse efeito nenhum. Quando o p-valor
+fica abaixo do nível do teste, o pesquisador diz "há efeito". O gráfico de cima mostra a amostra do pesquisador
+da vez. O gráfico do meio junta os p-valores de todos os pesquisadores, e o gráfico de baixo junta os efeitos
+que eles encontraram.</p>
 
-<h2>1. Escolha a verdade: o efeito existe?</h2>
-<div class="ctl">O efeito verdadeiro é o quanto a média da população se afasta de zero, medido em
-desvios-padrão. Os pesquisadores não sabem esse número; você sabe.</div>
+<h2>1. Escolha o efeito verdadeiro</h2>
+<div class="ctl">O efeito verdadeiro é a média da população, e a população tem desvio-padrão 1. O valor 0 quer
+dizer que não há efeito nenhum. O valor 0,2 é um efeito pequeno, 0,5 é um efeito médio e 0,8 é um efeito grande.
+Os pesquisadores não sabem qual é o efeito verdadeiro, mas você sabe.</div>
 <div class="opcoes" id="ds"></div>
 
 <h2>2. Escolha o tamanho de cada amostra</h2>
-<div class="ctl"><b>n</b> = quantos valores cada pesquisador sorteia.</div>
+<div class="ctl"><b>n</b> é o número de valores que cada pesquisador sorteia.</div>
 <div class="opcoes" id="ns"></div>
 
 <h2>3. Escolha o nível do teste</h2>
-<div class="ctl">Quanto erro se aceita quando não há efeito: a chance de o teste dizer "há efeito"
-sem haver.</div>
+<div class="ctl">O nível do teste é a chance, escolhida de antemão, de o teste dizer "há efeito" quando não há
+efeito nenhum.</div>
 <div class="opcoes" id="as"></div>
 
 <div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
-  <span class="nota" style="margin:0">Cada clique sorteia outras 2.000 amostras.</span>
+  <button id="pausa" class="sec" disabled>Pausar</button>
+  <button id="passo" class="sec" disabled>Um pesquisador de cada vez</button>
+  <button id="repetir" class="sec" disabled>Rever o sorteio</button>
 </div>
+<div class="veloc"><label for="vel">Velocidade do sorteio:</label>
+  <input type="range" id="vel" min="-2" max="2" step="1" value="0"> <span id="vel_txt"></span></div>
 <div id="aviso"></div>
 
 <div id="resultado">
   <div class="cards">
-    <div class="card centro"><h3 id="lbl_taxa">DISSERAM "HÁ EFEITO"</h3>
+    <div class="card centro"><h3>PESQUISADORES QUE DISSERAM "HÁ EFEITO"</h3>
       <div class="big" id="res_taxa">—</div>
       <p class="nota" id="nota_taxa"></p></div>
     <div class="card espalha"><h3>EFEITO MÉDIO ENCONTRADO</h3>
@@ -116,8 +74,11 @@ sem haver.</div>
       <p class="nota" id="nota_est"></p></div>
   </div>
   <div id="verifica"></div>
-  <div id="graficos"></div>
+  <canvas id="anim"></canvas>
+  <details class="lista" id="lista"><summary>Ver o efeito e o p-valor de cada pesquisador</summary><pre id="lista_txt"></pre></details>
 </div>
+
+<details class="eq"><summary>A conta por trás do p-valor</summary><div id="eq_txt"></div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -151,115 +112,144 @@ sem haver.</div>
 </div>
 
 <script type="module">
-const DS = [{ v: 0, r: "nenhum (0)" }, { v: 0.2, r: "pequeno (0,2)" }, { v: 0.5, r: "médio (0,5)" }, { v: 0.8, r: "grande (0,8)" }];
+const DS = [0, 0.2, 0.5, 0.8];
 const NS = [10, 30, 100, 500];
 const AS = [0.01, 0.05, 0.10];
-const K = 2000;
+// o poder do teste t (bilateral) para cada n, efeito e nível: a chance de dizer "há efeito" quando o efeito existe
+const PODER = {
+  10:  { 0.2: { 0.01: 0.0212, 0.05: 0.0877, 0.10: 0.1576 }, 0.5: { 0.01: 0.1027, 0.05: 0.2932, 0.10: 0.4282 }, 0.8: { 0.01: 0.3097, 0.05: 0.6162, 0.10: 0.7545 } },
+  30:  { 0.2: { 0.01: 0.0617, 0.05: 0.1852, 0.10: 0.2860 }, 0.5: { 0.01: 0.5026, 0.05: 0.7540, 0.10: 0.8483 }, 0.8: { 0.01: 0.9395, 0.05: 0.9885, 0.10: 0.9958 } },
+  100: { 0.2: { 0.01: 0.2712, 0.05: 0.5083, 0.10: 0.6338 }, 0.5: { 0.01: 0.9903, 0.05: 0.9986, 0.10: 0.9996 }, 0.8: { 0.01: 1, 0.05: 1, 0.10: 1 } },
+  500: { 0.2: { 0.01: 0.9700, 0.05: 0.9939, 0.10: 0.9976 }, 0.5: { 0.01: 1, 0.05: 1, 0.10: 1 }, 0.8: { 0.01: 1, 0.05: 1, 0.10: 1 } },
+};
+// o valor de t a partir do qual o teste diz "há efeito" (quantil da distribuição t com n − 1 graus de liberdade)
+const TCRIT = {
+  10:  { 0.01: 3.250, 0.05: 2.262, 0.10: 1.833 },
+  30:  { 0.01: 2.756, 0.05: 2.045, 0.10: 1.699 },
+  100: { 0.01: 2.626, 0.05: 1.984, 0.10: 1.660 },
+  500: { 0.01: 2.586, 0.05: 1.965, 0.10: 1.648 },
+};
+const K = 1000;              // quantos pesquisadores
+const FAIXA = [-3.2, 4.0];   // o trecho do eixo que o gráfico da população mostra
+const NB1 = 36;              // trechos do gráfico da população (cada um com 0,2 de largura)
+const NBP = 100;             // trechos do gráfico dos p-valores (cada um com 0,01 de largura)
+const NBE = 40;              // trechos do gráfico dos efeitos encontrados
+const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
 
 const $ = id => document.getElementById(id);
-const fmt = (x, d = 2) => (x === null || Number.isNaN(x)) ? "—" : x.toFixed(d).replace(".", ",");
-const pct = x => (Math.round(x * 1000) / 10).toFixed(0) + "%";
+const sinal = s => s.replace(".", ",").replace("-", "−");
+const fmt = (x, casas = 2) => (x === null || x === undefined || !Number.isFinite(x)) ? "—" : sinal(x.toFixed(casas));
+const fmtNivel = a => sinal(a.toFixed(2));
+const fmtP = p => p < 0.001 ? "menor que 0,001" : sinal(p.toFixed(3));
+const fmtInt = k => k.toLocaleString("pt-BR");
+const pct = x => x >= 0.9995 ? "praticamente 100%" : x > 0.995 ? "mais de 99%" : Math.round(x * 100) + "%";
+const plural = (c, um, varios) => c === 1 ? um : varios;
+
 let d = 0, n = 30, a = 0.05;
 let seed = Math.floor(Math.random() * 100000);
-let rodou = false;
+let fator = 1;
+let dados = null;    // { pesq, amostras, valores, res }: o que o R devolveu na última rodada
 
-// poder do teste t bilateral, pela aproximacao normal
-function poderTeorico(d, n, a) {
-  const z = { 0.01: 2.5758, 0.05: 1.9600, 0.10: 1.6449 }[a];
-  const lambda = d * Math.sqrt(n);
-  const Phi = x => 0.5 * (1 + erf(x / Math.SQRT2));
-  return (1 - Phi(z - lambda)) + Phi(-z - lambda);
-}
-function erf(x) {
-  const s = Math.sign(x); x = Math.abs(x);
-  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
-  const t = 1 / (1 + p * x);
-  return s * (1 - ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-x * x));
+// a chance de cada pesquisador dizer "há efeito": o nível, quando não há efeito, e o poder, quando há
+const chance = () => d === 0 ? a : PODER[n][d][a];
+// com K pesquisadores, o número dos que dizem "há efeito" fica quase sempre a menos de 2 desvios-padrão do previsto
+function faixaPrevista() {
+  const p = chance(), dp = Math.sqrt(K * p * (1 - p));
+  return [Math.max(0, Math.round(K * p - 2 * dp)), Math.min(K, Math.round(K * p + 2 * dp))];
 }
 
 function codigoR() {
-  return `set.seed(${seed})
-efeito <- ${d}; n <- ${n}; nivel <- ${a}; K <- ${K}
-
-# cada pesquisador sorteia a sua amostra e faz o teste
-res <- replicate(K, {
-  x  <- rnorm(n, mean = efeito, sd = 1)
-  tt <- t.test(x, mu = 0)
-  c(tt$p.value, mean(x))
-})
-p <- res[1, ]; estimativa <- res[2, ]
-disse_ha_efeito <- p < nivel
-cat("RES", sum(disse_ha_efeito), mean(estimativa),
-    ifelse(sum(disse_ha_efeito) > 0, mean(estimativa[disse_ha_efeito]), NA), "\\n")
-
-par(mfrow = c(2, 1), mar = c(4.2, 1.2, 4.4, 1))
-titulos <- function(principal, explicacao) {
-  title(main = principal, line = 2.4)
-  mtext(explicacao, side = 3, line = 0.6, cex = 0.9, col = "grey30")
+  const linhas = [
+    `set.seed(${seed})`,
+    `efeito <- ${d}       # o efeito verdadeiro: a media da populacao, que tem desvio-padrao 1`,
+    `n <- ${n}; nivel <- ${a}; K <- ${K}   # n e o tamanho de cada amostra, nivel e o nivel do teste e K e o numero de pesquisadores`,
+  ];
+  if (n > 30) linhas.push(`trechos <- seq(${FAIXA[0]}, ${FAIXA[1]}, length.out = ${NB1 + 1})   # divide o eixo do grafico em ${NB1} trechos`);
+  linhas.push(``, `disseram <- 0; soma <- 0; soma_disseram <- 0`, `for (k in 1:K) {`,
+    `  x <- rnorm(n, mean = efeito, sd = 1)   # o pesquisador k sorteia n valores`,
+    `  p <- t.test(x, mu = 0)$p.value         # e calcula o p-valor, supondo que nao ha efeito`,
+    `  if (p < nivel) { disseram <- disseram + 1; soma_disseram <- soma_disseram + mean(x) }   # p-valor abaixo do nivel: ele diz "ha efeito"`,
+    `  soma <- soma + mean(x)`,
+    `  cat("I", mean(x), p, "\\n")             # devolve a pagina o efeito encontrado e o p-valor, que ela desenha`,
+    n <= 30 ? `  cat("V", x, "\\n")                     # com n pequeno, devolve tambem os proprios valores`
+            : `  cat("A", tabulate(findInterval(x, trechos, rightmost.closed = TRUE), ${NB1}), "\\n")   # conta quantos valores cairam em cada trecho e devolve a contagem a pagina`,
+    `}`,
+    `cat("RES", disseram, soma / K, ifelse(disseram > 0, soma_disseram / disseram, NA), "\\n")   # no fim, quantos disseram "ha efeito" e os efeitos medios`);
+  return linhas.join("\n");
 }
 
-# 1. os p-valores
-h <- hist(p, breaks = seq(0, 1, 0.02), plot = FALSE)
-plot(h, col = ifelse(h$mids < nivel, "#b02a37", "grey85"), border = "white", freq = FALSE,
-     yaxt = "n", ylab = "", xlab = "p-valor", main = "")
-abline(h = 1, col = "blue", lwd = 2, lty = 3)
-titulos(paste0("Os 2.000 p-valores: em vermelho os ", sum(disse_ha_efeito), " abaixo de ", nivel),
-        "Quando não há efeito, os p-valores se espalham por igual entre 0 e 1 (a linha azul)")
-
-# 2. as estimativas do efeito
-br <- seq(min(estimativa), max(estimativa), length.out = 45)
-hist(estimativa, breaks = br, col = "grey85", border = "white", yaxt = "n", ylab = "",
-     xlab = "efeito encontrado pelo pesquisador", main = "")
-if (sum(disse_ha_efeito) > 0) hist(estimativa[disse_ha_efeito], breaks = br, col = "#b02a37AA", border = "white", add = TRUE)
-abline(v = efeito, col = "blue", lwd = 3)
-titulos("O efeito que cada um dos 2.000 pesquisadores encontrou",
-        "Em vermelho, os que disseram \\"há efeito\\"; a linha azul é o efeito verdadeiro")`;
-}
-
+// ---------- painel: textos que mudam com os parâmetros ----------
 function atualizaPainel() {
   document.querySelectorAll("#ds button").forEach(b => b.classList.toggle("ativo", parseFloat(b.dataset.v) === d));
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
   document.querySelectorAll("#as button").forEach(b => b.classList.toggle("ativo", parseFloat(b.dataset.v) === a));
-  const esperado = Math.round(K * (d === 0 ? a : poderTeorico(d, n, a)));
+  const p = chance(), esperado = Math.round(K * p);
   if (d === 0) {
-    $("lbl_taxa").textContent = `DISSERAM "HÁ EFEITO" (TODOS ERRADOS)`;
-    $("nota_taxa").textContent = `Previsto: cerca de ${esperado} de ${K}, que é o nível de ${pct(a)}.`;
-    $("previsao").innerHTML = `<b>O que a teoria prevê:</b> não há efeito, então cada "há efeito" é um erro. Mesmo assim, ` +
-      `cerca de <b>${pct(a)}</b> dos pesquisadores, uns ${esperado}, devem dizer que há: é o erro aceito de antemão ` +
-      `ao escolher o nível. Os p-valores devem se espalhar por igual entre 0 e 1.`;
+    $("previsao").innerHTML = `<b>O que a teoria prevê:</b> como você escolheu o efeito verdadeiro 0, não há efeito, e todo pesquisador que disser "há efeito" ` +
+      `estará enganado. Mesmo assim, cerca de <b>${pct(a)}</b> dos pesquisadores, uns ${esperado} de ${fmtInt(K)}, devem dizer que há efeito, ` +
+      `porque essa é a chance escolhida no nível do teste. No gráfico do meio, os p-valores devem se espalhar por igual entre 0 e 1.`;
+    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro 0, não há efeito, e todos esses pesquisadores estão enganados. A teoria prevê que cerca de ${esperado} de ${fmtInt(K)} pesquisadores digam "há efeito".`;
   } else {
-    const pw = poderTeorico(d, n, a);
-    $("lbl_taxa").textContent = `DISSERAM "HÁ EFEITO" (TODOS CERTOS)`;
-    $("nota_taxa").textContent = `Previsto: cerca de ${esperado} de ${K}, que é o poder do teste, ${pct(pw)}.`;
-    $("previsao").innerHTML = `<b>O que a teoria prevê:</b> há efeito, e vale ${fmt(d, 1)}. Com n = ${n} e nível de ${pct(a)}, ` +
-      `cerca de <b>${pct(pw)}</b> dos pesquisadores devem enxergá-lo. Essa chance se chama poder do teste. ` +
-      `Os outros ${pct(1 - pw)} deixam passar um efeito que existe.`;
+    $("previsao").innerHTML = `<b>O que a teoria prevê:</b> como você escolheu o efeito verdadeiro ${fmt(d, 1)}, há efeito. Com n = ${n} e nível de ${pct(a)}, ` +
+      `<b>${pct(p)}</b> dos pesquisadores, uns ${fmtInt(esperado)} de ${fmtInt(K)}, devem dizer "há efeito". Essa chance de o teste encontrar ` +
+      `um efeito que existe se chama poder do teste. ` +
+      (p < 0.995 ? `Os outros ${pct(1 - p)} não encontram o efeito, embora ele exista.` : `Quase nenhum pesquisador deixa de encontrar o efeito.`);
+    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro ${fmt(d, 1)}, há efeito, e todos esses pesquisadores estão certos. A teoria prevê que cerca de ${fmtInt(esperado)} de ${fmtInt(K)} pesquisadores digam "há efeito".`;
   }
-  $("nota_est").textContent = `Média dos ${K} efeitos encontrados. Previsto: ${fmt(d, 1)}, o efeito verdadeiro.`;
+  $("nota_est").textContent = `Este número é a média dos efeitos encontrados pelos pesquisadores até agora. A teoria prevê que essa média fique perto de ${fmt(d, 1)}, que é o efeito verdadeiro.`;
+  const t = TCRIT[n][a];
+  $("eq_txt").innerHTML = `<p>O pesquisador calcula a média dos n valores, <span class="f">x̄</span>, e o desvio-padrão deles,
+    <span class="f">s</span>. Depois, ele calcula <span class="f">t = x̄ ÷ (s ÷ √n)</span>. O número t diz quantas vezes o erro-padrão
+    cabe na distância entre zero e a média da amostra. O erro-padrão, <span class="f">s ÷ √n</span>, é a distância típica entre a média de uma
+    amostra e a média da população.</p>
+    <p>O p-valor é a probabilidade de, sem efeito nenhum, uma amostra dar um t tão longe de zero quanto esse, para um lado ou
+    para o outro. Com n = ${n} e nível de ${pct(a)}, o p-valor fica abaixo de ${fmtNivel(a)} quando t fica acima de ${fmt(t, 2)} ou
+    abaixo de −${fmt(t, 2)}. É nesse caso que o pesquisador diz "há efeito".</p>
+    <p>O passo anterior da trilha, o Laboratório dos Intervalos de Confiança, usou o mesmo número ${fmt(t, 2)}: lá, cada faixa com
+    ${Math.round((1 - a) * 100)}% de confiança ia da média da amostra menos ${fmt(t, 2)} erros-padrão até a média da amostra mais
+    ${fmt(t, 2)} erros-padrão. Por isso, o pesquisador diz "há efeito" exatamente quando a faixa com
+    ${Math.round((1 - a) * 100)}% de confiança calculada com a amostra dele não contém o zero.</p>`;
   $("codigoview").textContent = codigoR();
 }
-function marcaDesatualizado() {
-  if (!rodou) return;
-  $("resultado").classList.add("desatualizado");
-  $("aviso").textContent = "Você mudou um parâmetro. Aperte Rodar para ver o resultado novo.";
+function limpaCartoes() { $("res_taxa").textContent = "—"; $("res_est").textContent = "—"; }
+// um parâmetro mudou: limpa o sorteio anterior e mostra só a população e a previsão
+function reinicia() {
+  pararQuadro();
+  dados = null; dica = null;
+  limpaCartoes();
+  $("verifica").innerHTML = ""; $("aviso").textContent = "";
+  $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
+  estado = preparaEstado(); desenha(estado);
 }
-DS.forEach(o => {
-  const b = document.createElement("button"); b.textContent = o.r; b.dataset.v = o.v; b.classList.add("texto");
-  b.addEventListener("click", () => { d = o.v; atualizaPainel(); marcaDesatualizado(); });
+
+// ---------- botões ----------
+DS.forEach(v => {
+  const b = document.createElement("button");
+  b.textContent = fmt(v, 1).replace(",0", ""); b.dataset.v = v;
+  b.addEventListener("click", () => { d = v; atualizaPainel(); reinicia(); });
   $("ds").appendChild(b);
 });
 NS.forEach(v => {
-  const b = document.createElement("button"); b.textContent = v; b.dataset.v = v;
-  b.addEventListener("click", () => { n = v; atualizaPainel(); marcaDesatualizado(); });
+  const b = document.createElement("button");
+  b.textContent = v; b.dataset.v = v;
+  b.addEventListener("click", () => { n = v; atualizaPainel(); reinicia(); });
   $("ns").appendChild(b);
 });
 AS.forEach(v => {
-  const b = document.createElement("button"); b.textContent = pct(v); b.dataset.v = v;
-  b.addEventListener("click", () => { a = v; atualizaPainel(); marcaDesatualizado(); });
+  const b = document.createElement("button");
+  b.textContent = Math.round(v * 100) + "%"; b.dataset.v = v;
+  b.addEventListener("click", () => { a = v; atualizaPainel(); reinicia(); });
   $("as").appendChild(b);
 });
 $("rodar").addEventListener("click", rodar);
+$("repetir").addEventListener("click", () => { if (dados) anima(); });
+$("passo").addEventListener("click", () => { if (dados) passoAPasso(); });
+$("pausa").addEventListener("click", pausar);
+$("vel").addEventListener("input", () => { fator = Math.pow(2, parseInt($("vel").value)); atualizaVel(); });
+$("lista").addEventListener("toggle", () => { quadrosLista = -1; if (estado) atualizaLista(estado); });
+window.addEventListener("resize", () => { if (estado) desenha(estado); });
 
+// ---------- webR ----------
 let webR, shelter;
 async function iniciar() {
   const inicio = Date.now();
@@ -280,50 +270,28 @@ async function rodar() {
   seed = Math.floor(Math.random() * 100000);
   atualizaPainel();
   $("rodar").disabled = true; $("rodar").textContent = "sorteando…";
-  $("aviso").textContent = ""; $("resultado").classList.remove("desatualizado");
-  $("graficos").innerHTML = "";
+  $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true;
+  $("aviso").textContent = "";
   try {
-    const captura = await shelter.captureR(codigoR(), {
-      withAutoprint: false, captureStreams: true, captureConditions: true,
-      captureGraphics: { width: 700, height: 640, bg: "white", pointsize: 13 }
-    });
-    let res = null;
+    const captura = await shelter.captureR(codigoR(), { withAutoprint: false, captureStreams: true, captureConditions: true });
+    let res = null; const pesq = [], amostras = [], valores = [];
     for (const linha of captura.output) {
-      if (linha.type === "stdout" && linha.data.startsWith("RES")) {
-        const p = linha.data.trim().split(/\s+/);
-        res = { rej: parseInt(p[1]), est: parseFloat(p[2]), estRej: parseFloat(p[3]) };
-      }
+      if (linha.type !== "stdout") continue;
+      const s = linha.data;
+      if (s.startsWith("I ")) { const p = s.trim().split(/\s+/); pesq.push({ m: +p[1], p: +p[2], disse: +p[2] < a }); }
+      else if (s.startsWith("A ")) amostras.push(Int32Array.from(s.trim().split(/\s+/).slice(1), Number));
+      else if (s.startsWith("V ")) valores.push(Float64Array.from(s.trim().split(/\s+/).slice(1), Number));
+      else if (s.startsWith("RES")) { const p = s.trim().split(/\s+/); res = { disseram: parseInt(p[1]), est: +p[2], estDisse: p[3] === "NA" ? NaN : +p[3] }; }
     }
-    if (res) {
-      const taxa = res.rej / K;
-      $("res_taxa").textContent = `${res.rej} de ${K}`;
-      $("res_est").textContent = fmt(res.est);
-      if (d === 0) {
-        $("verifica").innerHTML = `<b>Previsto e observado:</b> a teoria previa cerca de ${Math.round(K * a)} pesquisadores ` +
-          `dizendo "há efeito"; foram <b>${res.rej}</b>, e nenhum deles estava certo: não há efeito neste mundo. Isso não é ` +
-          `falha do teste; é o nível de ${pct(a)}, o erro aceito de antemão. <b>No gráfico de cima:</b> sem efeito, os ` +
-          `p-valores se espalham por igual entre 0 e 1, e por isso a fatia abaixo de ${fmt(a)} é ${pct(a)} do total.`;
-      } else {
-        const pw = poderTeorico(d, n, a);
-        const exagero = Number.isFinite(res.estRej) ? res.estRej / d : null;
-        $("verifica").innerHTML = `<b>Previsto e observado:</b> o poder do teste previa ${pct(pw)}; <b>${pct(taxa)}</b> dos ` +
-          `pesquisadores enxergaram o efeito. Os outros ${pct(1 - taxa)} deixaram passar um efeito que existe. A média de todos os efeitos ` +
-          `encontrados foi ${fmt(res.est)}, perto do verdadeiro, ${fmt(d, 1)}.` +
-          (exagero && exagero > 1.15
-            ? ` <b>Repare:</b> entre os que disseram "há efeito", o efeito médio encontrado foi ${fmt(res.estRej)}, ` +
-              `${fmt(exagero, 1)} vezes o verdadeiro. Quando poucos enxergam o efeito, só as amostras que o exageraram ` +
-              `passam no teste.`
-            : ``);
-      }
+    if (res && pesq.length === K && (amostras.length === K || valores.length === K)) {
+      dados = { pesq, amostras: amostras.length === K ? amostras : null, valores: valores.length === K ? valores : null, res };
+      escreveVerifica(res);
+      $("repetir").disabled = false; $("passo").disabled = false;
+      $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+      anima();
+    } else {
+      $("aviso").textContent = "O R não devolveu os valores esperados.";
     }
-    for (const img of captura.images) {
-      const cv = document.createElement("canvas");
-      cv.width = img.width; cv.height = img.height;
-      cv.getContext("2d").drawImage(img, 0, 0);
-      $("graficos").appendChild(cv);
-    }
-    rodou = true;
-    $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) {
     $("aviso").textContent = "Erro na execução: " + e.message;
   } finally {
@@ -332,7 +300,404 @@ async function rodar() {
   }
 }
 
+function escreveVerifica(res) {
+  const p = chance(), esperado = Math.round(K * p), [lo, hi] = faixaPrevista();
+  let t;
+  if (d === 0) {
+    t = `<b>Previsto e observado, ao fim dos ${fmtInt(K)} pesquisadores:</b> a teoria previa que cerca de ${esperado} pesquisadores ` +
+      `diriam "há efeito", e <b>${res.disseram}</b> disseram. Nenhum deles estava certo, porque você escolheu o efeito verdadeiro 0. Isso não é ` +
+      `defeito do teste: com nível de ${pct(a)}, o teste diz "há efeito", sem que haja efeito, em cerca de ${pct(a)} das vezes. Com ${fmtInt(K)} ` +
+      `pesquisadores, o número dos que dizem "há efeito" muda cada vez que você aperta Rodar e fica quase sempre entre ${lo} e ${hi}. ` +
+      `<b>Nos gráficos:</b> no gráfico do meio, os p-valores se espalham por igual entre 0 e 1, e por isso a parte deles que fica abaixo ` +
+      `de ${fmtNivel(a)} é cerca de ${pct(a)} do total. No gráfico de baixo, os pesquisadores que disseram "há efeito" aparecem em vermelho ` +
+      `nas duas pontas: são os que, por acaso, sortearam amostras com média longe de zero, para um lado ou para o outro.`;
+  } else {
+    const taxa = res.disseram / K;
+    t = `<b>Previsto e observado, ao fim dos ${fmtInt(K)} pesquisadores:</b> o poder do teste previa que ${pct(p)} dos pesquisadores ` +
+      `diriam "há efeito", e <b>${Math.round(taxa * 100)}%</b> disseram (${fmtInt(res.disseram)} de ${fmtInt(K)}). ` +
+      (res.disseram < K ? `Os outros ${fmtInt(K - res.disseram)} não encontraram um efeito que existe. ` : ``) +
+      (p < 0.995 ? `O número dos que dizem "há efeito" muda cada vez que você aperta Rodar e fica quase sempre entre ${fmtInt(lo)} e ${fmtInt(hi)}. ` : ``) +
+      `A média de todos os efeitos encontrados foi ${fmt(res.est)}, um valor perto do efeito verdadeiro, que é ${fmt(d, 1)}.`;
+    const exagero = Number.isFinite(res.estDisse) ? res.estDisse / d : null;
+    if (exagero && exagero > 1.15 && res.disseram >= 5)
+      t += ` <b>Repare no gráfico de baixo:</b> entre os pesquisadores que disseram "há efeito", o efeito médio encontrado foi ` +
+        `${fmt(res.estDisse)}, que é ${fmt(exagero, 1)} vezes o efeito verdadeiro. Quando o poder do teste é baixo, só as amostras que, ` +
+        `por acaso, exageraram o efeito ficam com o p-valor abaixo do nível. Se só forem publicados os estudos em que o pesquisador ` +
+        `disse "há efeito", os efeitos publicados serão, em média, maiores do que o efeito verdadeiro.`;
+    if (p > 0.95)
+      t += ` Com esse efeito e esse n, quase todos os pesquisadores encontram o efeito, e quase todos os p-valores ficam perto de zero, ` +
+        `na primeira barra do gráfico do meio.`;
+    t += ` <b>Nos gráficos:</b> no gráfico do meio, as barras vermelhas mostram os p-valores abaixo do nível, ${fmtNivel(a)}. ` +
+      `A linha tracejada mostra a altura que as barras teriam se não houvesse efeito. Como neste caso há efeito, os p-valores se acumulam perto de zero.`;
+  }
+  $("verifica").innerHTML = t;
+}
+
+// ---------- a animação: um pesquisador de cada vez ----------
+let quadro = null, estado = null, ultimo = 0, quadrosLista = 0;
+// a escala do gráfico dos efeitos encontrados: onde a teoria diz que as médias das amostras vão cair, com o zero incluído
+function escalaEfeitos() {
+  const se = 1 / Math.sqrt(n);
+  const x0 = Math.max(FAIXA[0], Math.min(0, d) - 4 * se), x1 = Math.min(FAIXA[1], Math.max(0, d) + 4 * se);
+  return { x0, x1, largura: (x1 - x0) / NBE, ampliada: x1 - x0 < FAIXA[1] - FAIXA[0] };
+}
+function preparaEstado() {
+  const [x0, x1] = FAIXA;
+  return { k: 0, acum: 0, a: x0, b: x1, largura1: (x1 - x0) / NB1, esc: escalaEfeitos(),
+           hp: new Int32Array(NBP), he: new Int32Array(NBE), heDisse: new Int32Array(NBE),
+           disseram: 0, soma: 0, somaDisse: 0 };
+}
+const binP = p => Math.min(NBP - 1, Math.floor(p * NBP));
+const binE = (st, m) => Math.max(0, Math.min(NBE - 1, Math.floor((m - st.esc.x0) / st.esc.largura)));
+function avanca(st, ate) {
+  if (!dados) return;
+  for (; st.k < ate && st.k < K; st.k++) {
+    const q = dados.pesq[st.k];
+    st.hp[binP(q.p)]++;
+    const j = binE(st, q.m); st.he[j]++;
+    if (q.disse) { st.disseram++; st.somaDisse += q.m; st.heDisse[j]++; }
+    st.soma += q.m;
+  }
+  atualizaCartoes(st);
+}
+function atualizaCartoes(st) {
+  if (!st.k) { limpaCartoes(); return; }
+  const fim = st.k === K && dados && dados.res;    // ao fim, os números do R
+  const dis = fim ? dados.res.disseram : st.disseram;
+  const est = fim ? dados.res.est : st.soma / st.k;
+  const estD = fim ? dados.res.estDisse : (st.disseram ? st.somaDisse / st.disseram : NaN);
+  $("res_taxa").textContent = `${fmtInt(dis)} de ${fmtInt(st.k)}`;
+  $("res_est").textContent = fmt(est);
+  $("nota_est").textContent = `Este número é a média dos efeitos encontrados pelos pesquisadores até agora. A teoria prevê que essa média fique perto de ${fmt(d, 1)}, que é o efeito verdadeiro.` +
+    (d > 0 && Number.isFinite(estD) ? ` Entre os que disseram "há efeito", a média foi ${fmt(estD)}.` : ``);
+}
+
+// ---------- o desenho ----------
+const FONTE = '"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+const AZUL = "rgba(31,95,168,0.8)", VERMELHO = "#d62828", MARINHO = "#16365c", CINZA = "#d4d9e1", BARRA = "#aeb8c6", GRADE = "#e9edf2", TINTA = "#1b2330";
+let layout = null, dica = null;
+function preparaCanvas(id, razao, minH = 0) {
+  const cv = $(id);
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 700, H = Math.max(minH, Math.round(W * razao));
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  return { g, W, H, fonte: Math.max(11, Math.round(W / 55)) };
+}
+function quebra(g, texto, largura) {
+  const linhas = []; let atual = "";
+  for (const pal of texto.split(" ")) { const tent = atual ? atual + " " + pal : pal; if (g.measureText(tent).width > largura && atual) { linhas.push(atual); atual = pal; } else atual = tent; }
+  linhas.push(atual);
+  return linhas;
+}
+// texto com um halo branco, para ficar legível por cima das linhas
+function escreve(g, s, x, y) { g.lineJoin = "round"; g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 4; g.strokeText(s, x, y); g.fillText(s, x, y); }
+// título e leitura de um painel; devolve onde o painel começa. Com desenhar = false só mede.
+function cabecalho(c, titulo, leitura, topo, desenhar) {
+  const { g, W, fonte } = c;
+  g.textAlign = "center";
+  g.font = `bold ${fonte + 2}px ${FONTE}`;
+  const lt = quebra(g, titulo, W - 16);
+  if (desenhar) { g.fillStyle = TINTA; lt.forEach((l, i) => escreve(g, l, W / 2, topo + 17 * i)); }
+  const y = topo + 17 * (lt.length - 1) + 18;
+  g.font = `${fonte}px ${FONTE}`;
+  const ll = quebra(g, leitura, W - 16);
+  if (desenhar) { g.fillStyle = "#555"; ll.forEach((l, i) => escreve(g, l, W / 2, y + 15 * i)); }
+  return y + 15 * (ll.length - 1) + 12;
+}
+function ticksBonitos(a, b, alvo = 5) {
+  const bruto = (b - a) / alvo, pot = Math.pow(10, Math.floor(Math.log10(bruto)));
+  const m = bruto / pot, passo = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * pot;
+  const out = []; for (let t = Math.ceil(a / passo - 1e-9) * passo; t <= b + 1e-9; t += passo) out.push(Math.round(t / passo) * passo);
+  return out;
+}
+function fmtTick(t) { return sinal((Math.round(t * 10000) / 10000).toString()); }
+// o teto de um eixo de contagens: um número redondo um pouco acima do maior valor
+function teto(v) { const t = ticksBonitos(0, Math.max(4, v) * 1.08, 4); return t[t.length - 1] >= v ? t[t.length - 1] : t[t.length - 1] + (t[1] - t[0]); }
+
+function textos(st, c) {
+  const k = st.k, atual = k > 0 ? dados.pesq[k - 1] : null, esc = st.esc;
+  const efeitoTxt = d === 0 ? `a linha tracejada marca o zero, que é também o efeito verdadeiro, porque você escolheu o efeito 0`
+    : `a linha tracejada marca o zero, que seria o efeito se não houvesse efeito nenhum, e a linha contínua marca o efeito verdadeiro, ${fmt(d, 1)}`;
+  const t1 = k === 0 ? `A população tem média ${fmt(d, 1)} e desvio-padrão 1`
+    : `Pesquisador ${fmtInt(k)} de ${fmtInt(K)}: a média dos ${n} valores foi ${fmt(atual.m)}, e o p-valor foi ${fmtP(atual.p)}`;
+  const l1 = k === 0
+    ? `A curva cinza mostra a população de onde os pesquisadores vão sortear os seus valores. Neste gráfico, ${efeitoTxt}. ` +
+      (esc.ampliada ? `A área azul-clara é o trecho do eixo que o gráfico de baixo amplia. ` : ``) + `Aperte Rodar e veja os pesquisadores fazerem o teste, um de cada vez.`
+    : (dados.valores ? `Cada ponto azul é um valor da amostra deste pesquisador` : `As barras azuis mostram quantos valores da amostra deste pesquisador caíram em cada trecho do eixo`) +
+      `. O ponto ${atual.disse ? "vermelho" : "preto"} logo acima do eixo é a média dos valores. Como o p-valor ficou ${atual.disse ? "abaixo" : "acima"} de ${fmtNivel(a)}, ` +
+      (atual.disse ? `o pesquisador diz "há efeito".` : `o pesquisador não diz "há efeito".`) + ` Neste gráfico, ${efeitoTxt}.`;
+  const t2 = k === 0 ? `Os p-valores dos ${fmtInt(K)} pesquisadores vão se juntar aqui`
+    : `${fmtInt(k)} ${plural(k, "pesquisador já fez", "pesquisadores já fizeram")} o teste, e ${fmtInt(st.disseram)} ${plural(st.disseram, "teve", "tiveram")} o p-valor abaixo de ${fmtNivel(a)}`;
+  const l2 = `Cada barra conta quantos pesquisadores tiveram o p-valor naquele trecho do eixo. As barras vermelhas ficam abaixo do nível ` +
+    `do teste, ${fmtNivel(a)}, e contam os pesquisadores que disseram "há efeito". A linha tracejada mostra a altura que as barras teriam, em média, se não houvesse efeito.`;
+  const fimComEfeito = k === K && d > 0 && st.disseram > 0;
+  const t3 = k === 0 ? `Os efeitos encontrados pelos ${fmtInt(K)} pesquisadores vão se juntar aqui`
+    : fimComEfeito ? `A média dos efeitos encontrados foi ${fmt(st.soma / k)}, e entre os que disseram "há efeito" a média foi ${fmt(st.somaDisse / st.disseram)}`
+    : `Os efeitos que ${fmtInt(k)} ${plural(k, "pesquisador encontrou", "pesquisadores encontraram")} até agora`;
+  const l3 = `Cada barra conta quantos pesquisadores encontraram um efeito naquele trecho do eixo. A parte vermelha de cada barra conta os ` +
+    `pesquisadores que disseram "há efeito". Neste gráfico, ${efeitoTxt}.` + (esc.ampliada ? ` Este eixo amplia a área azul-clara do gráfico de cima.` : ``);
+  c.g.font = `${c.fonte}px ${FONTE}`;
+  const r3 = quebra(c.g, `efeito encontrado: a média dos ${n} valores da amostra de cada pesquisador`, c.W - 16);
+  return { t1, l1, t2, l2, t3, l3, r3, atual };
+}
+
+function desenha(st, dd = dica) {
+  let c = preparaCanvas("anim", 1.25, 900);
+  let tx = textos(st, c);
+  // a geometria: mede os cabeçalhos e divide o espaço que sobra entre os dois gráficos de baixo
+  const mede = c => {
+    const { H, fonte } = c;
+    const y0a = cabecalho(c, tx.t1, tx.l1, 22, false);
+    const h1 = Math.round(H * 0.15);
+    const topo2 = y0a + h1 + fonte + 4 + 26;
+    const y0b = cabecalho(c, tx.t2, tx.l2, topo2, false);
+    const alt3 = cabecalho(c, tx.t3, tx.l3, 0, false);
+    const rodape2 = fonte + 4 + 15 + 26, rodape3 = fonte + 4 + 15 * tx.r3.length + 10;
+    const h = Math.floor((H - y0b - rodape2 - alt3 - rodape3) / 2);
+    return { y0a, h1, topo2, y0b, h, rodape2 };
+  };
+  let m = mede(c);
+  if (m.h < 130) { c = preparaCanvas("anim", 0, c.H + 2 * (130 - m.h)); tx = textos(st, c); m = mede(c); }
+  const { g, W, fonte } = c, k = st.k, esc = st.esc, atual = tx.atual;
+  const p1 = { x0: 14, x1: W - 14, y0: m.y0a, y1: m.y0a + m.h1 };
+  const p2 = { x0: 44, x1: W - 14, y0: m.y0b, y1: m.y0b + m.h };
+  const topo3 = p2.y1 + m.rodape2;
+  const y0c = cabecalho(c, tx.t3, tx.l3, topo3, false);
+  const p3 = { x0: 44, x1: W - 14, y0: y0c, y1: y0c + m.h };
+  const sx1 = v => p1.x0 + (v - st.a) / (st.b - st.a) * (p1.x1 - p1.x0);
+  const sx2 = v => p2.x0 + v * (p2.x1 - p2.x0);
+  const sx3 = v => p3.x0 + (v - esc.x0) / (esc.x1 - esc.x0) * (p3.x1 - p3.x0);
+  const cx3 = v => Math.max(p3.x0, Math.min(p3.x1, sx3(v)));
+
+  // 1. a área azul-clara: o trecho do eixo de cima que o gráfico de baixo amplia
+  if (esc.ampliada) {
+    const bx0 = Math.max(p1.x0, sx1(esc.x0)), bx1 = Math.min(p1.x1, sx1(esc.x1));
+    g.fillStyle = "rgba(31,95,168,0.09)"; g.fillRect(bx0, p1.y0, bx1 - bx0, p1.y1 - p1.y0);
+  }
+  cabecalho(c, tx.t1, tx.l1, 22, true);
+  cabecalho(c, tx.t2, tx.l2, m.topo2, true);
+  cabecalho(c, tx.t3, tx.l3, topo3, true);
+
+  // 2. painel de cima: a população e a amostra do pesquisador da vez
+  const fmax = phi(0);
+  const ymax1 = fmax * (n <= 30 ? 1.25 : n < 300 ? 2.4 : 1.6);
+  const chao = p1.y1 - 14;                       // a média fica entre o chão e o eixo
+  const sy1 = v => chao - Math.min(v, ymax1) / ymax1 * (chao - p1.y0);
+  g.fillStyle = CINZA;
+  g.beginPath(); g.moveTo(sx1(st.a), chao);
+  for (let i = 0; i <= 240; i++) { const x = st.a + (st.b - st.a) * i / 240; g.lineTo(sx1(x), sy1(phi(x - d))); }
+  g.lineTo(sx1(st.b), chao); g.closePath(); g.fill();
+  let fora1 = 0;
+  if (k > 0) {
+    g.fillStyle = AZUL;
+    if (dados.valores) {                  // n pequeno: um ponto por valor, empilhados no trecho
+      const pilha = new Int32Array(NB1), raio = Math.max(2.5, Math.min(5, (sx1(st.a + st.largura1) - sx1(st.a)) / 2 - 0.5));
+      for (const v of dados.valores[k - 1]) {
+        const i = Math.floor((v - st.a) / st.largura1); if (i < 0 || i >= NB1) { fora1++; continue; }
+        const y = chao - raio - 1 - (2 * raio + 1) * pilha[i]++; if (y < p1.y0) continue;
+        g.beginPath(); g.arc(sx1(st.a + (i + 0.5) * st.largura1), y, raio, 0, 2 * Math.PI); g.fill();
+      }
+    } else {
+      const am = dados.amostras[k - 1];
+      fora1 = n - am.reduce((s, v) => s + v, 0);
+      for (let i = 0; i < NB1; i++) {
+        const cnt = am[i]; if (!cnt) continue;
+        const h = cnt / n / st.largura1, xa = sx1(st.a + i * st.largura1), xb = sx1(st.a + (i + 1) * st.largura1);
+        g.fillRect(xa, sy1(h), Math.max(1, xb - xa - 1), chao - sy1(h));
+      }
+    }
+  }
+  if (fora1 > 0) { g.fillStyle = VERMELHO; g.font = `600 ${fonte}px ${FONTE}`; g.textAlign = "right"; escreve(g, `${fora1} ${fora1 === 1 ? "valor desta amostra ficou" : "valores desta amostra ficaram"} fora do gráfico`, p1.x1, p1.y0 + 2 * fonte + 6); }
+  linhasDeReferencia(g, fonte, sx1, p1);
+  // a média da amostra da vez, com a distância até o zero
+  if (atual) {
+    const yf = p1.y1 - 7, cor = atual.disse ? VERMELHO : TINTA;
+    g.strokeStyle = cor; g.lineWidth = 2; g.beginPath(); g.moveTo(sx1(0), yf); g.lineTo(sx1(atual.m), yf); g.stroke();
+    g.fillStyle = cor; g.beginPath(); g.arc(sx1(atual.m), yf, 5, 0, 2 * Math.PI); g.fill();
+  }
+  g.strokeStyle = "#333"; g.lineWidth = 1; g.beginPath(); g.moveTo(p1.x0, p1.y1); g.lineTo(p1.x1, p1.y1); g.stroke();
+  g.fillStyle = "#333"; g.font = `${fonte}px ${FONTE}`; g.textAlign = "center";
+  for (const t of ticksBonitos(st.a, st.b, W < 500 ? 5 : 8)) { if (t < st.a || t > st.b) continue; g.beginPath(); g.moveTo(sx1(t), p1.y1); g.lineTo(sx1(t), p1.y1 + 4); g.stroke(); g.fillText(fmtTick(t), sx1(t), p1.y1 + fonte + 4); }
+
+  // 3. painel do meio: os p-valores
+  const max2 = Math.max(...st.hp), esperadoBarra = k / NBP;
+  const ymax2 = teto(Math.max(max2, esperadoBarra * 1.8));
+  const sy2 = v => p2.y1 - v / ymax2 * (p2.y1 - p2.y0);
+  eixoContagens(g, fonte, p2, ymax2, sy2);
+  const iNivel = Math.round(a * NBP), lb = (p2.x1 - p2.x0) / NBP;
+  for (let i = 0; i < NBP; i++) {
+    const cnt = st.hp[i]; if (!cnt) continue;
+    g.fillStyle = i < iNivel ? VERMELHO : BARRA;
+    g.fillRect(p2.x0 + i * lb, sy2(cnt), Math.max(1, lb - (lb > 3 ? 1 : 0.3)), p2.y1 - sy2(cnt));
+  }
+  if (k > 0) {
+    g.strokeStyle = MARINHO; g.setLineDash([6, 4]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(p2.x0, sy2(esperadoBarra)); g.lineTo(p2.x1, sy2(esperadoBarra)); g.stroke(); g.setLineDash([]);
+  }
+  // o nível do teste
+  g.strokeStyle = VERMELHO; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx2(a), p2.y0); g.lineTo(sx2(a), p2.y1); g.stroke();
+  g.fillStyle = VERMELHO; g.font = `600 ${fonte}px ${FONTE}`; g.textAlign = "left"; escreve(g, `nível do teste = ${fmtNivel(a)}`, sx2(a) + 5, p2.y0 + fonte);
+  if (atual) { const i = binP(atual.p); g.fillStyle = TINTA; g.beginPath(); g.arc(p2.x0 + (i + 0.5) * lb, sy2(st.hp[i]) - 5, 4, 0, 2 * Math.PI); g.fill(); }
+  g.strokeStyle = "#333"; g.lineWidth = 1; g.beginPath(); g.moveTo(p2.x0, p2.y1); g.lineTo(p2.x1, p2.y1); g.stroke();
+  g.fillStyle = "#333"; g.font = `${fonte}px ${FONTE}`; g.textAlign = "center";
+  for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) { g.beginPath(); g.moveTo(sx2(t), p2.y1); g.lineTo(sx2(t), p2.y1 + 4); g.stroke(); g.fillText(fmtTick(t), sx2(t), p2.y1 + fonte + 4); }
+  g.fillText("p-valor", W / 2, p2.y1 + fonte + 4 + 15);
+
+  // 4. painel de baixo: os efeitos encontrados
+  const max3 = Math.max(...st.he), ymax3 = teto(max3);
+  const sy3 = v => p3.y1 - v / ymax3 * (p3.y1 - p3.y0);
+  eixoContagens(g, fonte, p3, ymax3, sy3);
+  for (let j = 0; j < NBE; j++) {
+    const cnt = st.he[j]; if (!cnt) continue;
+    const xa = sx3(esc.x0 + j * esc.largura), xb = sx3(esc.x0 + (j + 1) * esc.largura), w = Math.max(1, xb - xa - 1);
+    g.fillStyle = BARRA; g.fillRect(xa, sy3(cnt), w, p3.y1 - sy3(cnt));
+    const r = st.heDisse[j]; if (r) { g.fillStyle = VERMELHO; g.fillRect(xa, sy3(r), w, p3.y1 - sy3(r)); }
+  }
+  linhasDeReferencia(g, fonte, sx3, p3);
+  if (atual) { const j = binE(st, atual.m); g.fillStyle = atual.disse ? VERMELHO : TINTA; g.beginPath(); g.arc(cx3(esc.x0 + (j + 0.5) * esc.largura), sy3(st.he[j]) - 5, 4, 0, 2 * Math.PI); g.fill(); }
+  g.strokeStyle = "#333"; g.lineWidth = 1; g.beginPath(); g.moveTo(p3.x0, p3.y1); g.lineTo(p3.x1, p3.y1); g.stroke();
+  g.fillStyle = "#333"; g.font = `${fonte}px ${FONTE}`; g.textAlign = "center";
+  for (const t of ticksBonitos(esc.x0, esc.x1, W < 500 ? 4 : 6)) { if (t < esc.x0 || t > esc.x1) continue; g.beginPath(); g.moveTo(sx3(t), p3.y1); g.lineTo(sx3(t), p3.y1 + 4); g.stroke(); g.fillText(fmtTick(t), sx3(t), p3.y1 + fonte + 4); }
+  tx.r3.forEach((l, i) => g.fillText(l, W / 2, p3.y1 + fonte + 4 + 15 * (i + 1)));
+
+  layout = { sx1, sx3, cx3, p1, p2, p3, st, lb, sy2, sy3 };
+  desenhaDica(g, W, fonte, dd);
+  atualizaLista(st);
+}
+// o zero, tracejado, e o efeito verdadeiro, contínuo, atravessando um painel
+function linhasDeReferencia(g, fonte, sx, p) {
+  g.font = `600 ${fonte}px ${FONTE}`; g.fillStyle = MARINHO; g.strokeStyle = MARINHO;
+  if (sx(0) >= p.x0 && sx(0) <= p.x1) {
+    g.setLineDash([6, 4]); g.lineWidth = 2; g.beginPath(); g.moveTo(sx(0), p.y0); g.lineTo(sx(0), p.y1); g.stroke(); g.setLineDash([]);
+    g.textAlign = d === 0 ? "left" : "right";
+    escreve(g, d === 0 ? "zero, o efeito verdadeiro" : "zero", sx(0) + (d === 0 ? 6 : -6), p.y0 + fonte);
+  }
+  if (d !== 0) {
+    g.lineWidth = 2.5; g.beginPath(); g.moveTo(sx(d), p.y0); g.lineTo(sx(d), p.y1); g.stroke();
+    const rot = `efeito verdadeiro = ${fmt(d, 1)}`, cabe = sx(d) + 6 + g.measureText(rot).width <= p.x1;
+    g.textAlign = cabe ? "left" : "right"; escreve(g, rot, cabe ? sx(d) + 6 : sx(d) - 6, p.y0 + fonte);
+  }
+}
+// a grade e os números do eixo vertical de um gráfico de contagens
+function eixoContagens(g, fonte, p, ymax, sy) {
+  g.font = `${fonte}px ${FONTE}`; g.textAlign = "right"; g.fillStyle = "#555"; g.strokeStyle = GRADE; g.lineWidth = 1;
+  for (const t of ticksBonitos(0, ymax, 4)) {
+    if (t > ymax || t !== Math.round(t)) continue;
+    if (t > 0) { g.beginPath(); g.moveTo(p.x0, sy(t)); g.lineTo(p.x1, sy(t)); g.stroke(); }
+    g.fillText(fmtInt(t + 0), p.x0 - 5, sy(t) + 4);
+  }
+  g.strokeStyle = "#333"; g.beginPath(); g.moveTo(p.x0, p.y0); g.lineTo(p.x0, p.y1); g.stroke();
+}
+
+// ---------- o valor ao tocar ou passar o mouse ----------
+function desenhaDica(g, W, fonte, dd) {
+  if (!dd) return;
+  g.font = `600 ${fonte}px ${FONTE}`;
+  const linhas = quebra(g, dd.texto, W - 30);                       // a dica quebra em linhas quando não cabe (celular)
+  const tw = Math.max(...linhas.map(l => g.measureText(l).width)) + 14, th = (fonte + 5) * linhas.length + 7;
+  let x = dd.x + 12, y = dd.y - th - 8;
+  if (x + tw > W - 4) x = dd.x - tw - 12;
+  x = Math.max(4, Math.min(W - tw - 4, x));
+  if (y < 4) y = dd.y + 12;
+  g.fillStyle = "rgba(255,255,255,0.96)"; g.strokeStyle = "#9aa7b8"; g.lineWidth = 1;
+  g.beginPath(); g.roundRect(x, y, tw, th, 6); g.fill(); g.stroke();
+  g.fillStyle = TINTA; g.textAlign = "left";
+  linhas.forEach((l, i) => g.fillText(l, x + 7, y + fonte + 4 + (fonte + 5) * i));
+  g.beginPath(); g.arc(dd.x, dd.y, 3.5, 0, 2 * Math.PI); g.fill();
+}
+function descreve(q, i) {
+  return `Pesquisador ${fmtInt(i + 1)}: o efeito encontrado foi ${fmt(q.m)}, e o p-valor foi ${fmtP(q.p)}. ` +
+    (q.disse ? `Ele disse "há efeito".` : `Ele não disse "há efeito".`);
+}
+function achaDica(x, y) {
+  if (!layout || !estado || !dados || estado.k === 0) return null;
+  const { sx1, cx3, p1, p2, p3, st, lb, sy2, sy3 } = layout, k = st.k, esc = st.esc;
+  if (y >= p1.y0 && y <= p1.y1 + 4 && x >= p1.x0 && x <= p1.x1) {            // a amostra da vez
+    const atual = dados.pesq[k - 1];
+    if (y >= p1.y1 - 16) return { x: sx1(atual.m), y: p1.y1 - 7, texto: descreve(atual, k - 1) };
+    const i = Math.min(NB1 - 1, Math.max(0, Math.floor((x - p1.x0) / (p1.x1 - p1.x0) * NB1)));
+    const l = st.a + i * st.largura1, trecho = `entre ${fmt(l, 1)} e ${fmt(l + st.largura1, 1)}`;
+    let c;
+    if (dados.valores) { c = 0; for (const v of dados.valores[k - 1]) if (Math.floor((v - st.a) / st.largura1) === i) c++; }
+    else c = dados.amostras[k - 1][i];
+    return { x: sx1(l + st.largura1 / 2), y: p1.y1 - 22, texto: `${c} dos ${n} valores da amostra deste pesquisador ${c === 1 ? "caiu" : "caíram"} ${trecho}` };
+  }
+  if (y >= p2.y0 && y <= p2.y1 && x >= p2.x0 && x <= p2.x1) {                 // um trecho dos p-valores
+    const i = Math.min(NBP - 1, Math.max(0, Math.floor((x - p2.x0) / lb))), c = st.hp[i];
+    const trecho = `entre ${fmt(i / NBP)} e ${fmt((i + 1) / NBP)}`;
+    return { x: p2.x0 + (i + 0.5) * lb, y: sy2(c), texto: `${c} ${plural(c, "pesquisador teve", "pesquisadores tiveram")} o p-valor ${trecho}` +
+      (c && i < Math.round(a * NBP) ? `, abaixo do nível do teste, e ${plural(c, "disse", "disseram")} "há efeito"` : ``) };
+  }
+  if (y >= p3.y0 && y <= p3.y1 && x >= p3.x0 && x <= p3.x1) {                 // um trecho dos efeitos encontrados
+    const j = Math.min(NBE - 1, Math.max(0, Math.floor((x - p3.x0) / (p3.x1 - p3.x0) * NBE))), c = st.he[j], r = st.heDisse[j];
+    const l = esc.x0 + j * esc.largura, casas = esc.largura < 0.01 ? 3 : 2;
+    return { x: cx3(l + esc.largura / 2), y: sy3(c), texto: `${c} ${plural(c, "pesquisador encontrou", "pesquisadores encontraram")} um efeito entre ${fmt(l, casas)} e ${fmt(l + esc.largura, casas)}` +
+      (c ? `, e ${r} ${plural(r, "deles disse", "deles disseram")} "há efeito"` : ``) };
+  }
+  return null;
+}
+(() => {
+  const cv = $("anim");
+  const poe = dd => { if ((dd && dd.texto) !== (dica && dica.texto)) { dica = dd; if (estado) desenha(estado, dica); } };
+  const trata = e => { const r = cv.getBoundingClientRect(); poe(achaDica(e.clientX - r.left, e.clientY - r.top)); };
+  cv.addEventListener("pointermove", trata);
+  cv.addEventListener("pointerdown", trata);
+  cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") poe(null); });   // no celular, o toque deixa o valor na tela
+})();
+function atualizaLista(st) {
+  if (!$("lista").open) return;
+  if (st.k > 0 && st.k < K && (++quadrosLista % 6) !== 0) return;   // durante a animação, atualiza a cada 6 quadros
+  if (!dados || st.k === 0) { $("lista_txt").textContent = "Nenhum pesquisador fez o teste ainda. Aperte Rodar para começar."; return; }
+  const txt = dados.pesq.slice(0, st.k).map(descreve).join("\n");
+  $("lista_txt").textContent = `${st.k < K ? `Estes são os ${fmtInt(st.k)} pesquisadores que fizeram o teste até agora` : `Estes são os ${fmtInt(K)} pesquisadores`}, na ordem em que fizeram o teste:\n` + txt;
+}
+
+// ---------- o motor: anda por velocidade (pesquisadores por segundo), devagar no começo, com pausa ----------
+const RITMO = 1.5, ARRANQUE = 3;   // pesquisadores por segundo no começo; a cada ARRANQUE pesquisadores, o ritmo cresce de RITMO
+function pararQuadro() { if (quadro) { cancelAnimationFrame(quadro); quadro = null; } }
+function velocidade() { return RITMO * (1 + estado.k / ARRANQUE) * fator; }
+function duracao() { return ARRANQUE / RITMO * Math.log(1 + K / ARRANQUE) / fator; }   // segundos para os K pesquisadores
+function atualizaVel() {
+  const seg = Math.round(duracao() * 10) / 10;
+  $("vel_txt").textContent = `os ${fmtInt(K)} pesquisadores aparecem em cerca de ${String(seg).replace(".", ",")} segundos, e os primeiros aparecem mais devagar que os últimos`;
+}
+function anima() {
+  pararQuadro();
+  estado = preparaEstado(); dica = null;
+  limpaCartoes();
+  desenha(estado);
+  continuar();
+}
+function continuar() {
+  ultimo = performance.now();
+  $("pausa").textContent = "Pausar"; $("pausa").disabled = false;
+  quadro = requestAnimationFrame(quadroSeguinte);
+}
+function quadroSeguinte(agora) {
+  const dt = Math.min(0.25, (agora - ultimo) / 1000); ultimo = agora;
+  estado.acum = Math.min(K, estado.acum + dt * velocidade());
+  const ate = Math.floor(estado.acum);
+  if (ate > estado.k) { avanca(estado, ate); desenha(estado); }
+  if (estado.k < K) quadro = requestAnimationFrame(quadroSeguinte);
+  else { quadro = null; $("pausa").disabled = true; }
+}
+function pausar() {
+  if (quadro) { pararQuadro(); $("pausa").textContent = "Continuar"; quadrosLista = -1; atualizaLista(estado); }
+  else if (estado && dados && estado.k < K) continuar();
+}
+function passoAPasso() {
+  if (!estado || estado.k >= K) { pararQuadro(); estado = preparaEstado(); dica = null; limpaCartoes(); }
+  if (quadro) { pararQuadro(); $("pausa").textContent = "Continuar"; }
+  avanca(estado, estado.k + 1); estado.acum = estado.k; quadrosLista = -1; desenha(estado);
+  $("pausa").disabled = estado.k >= K; if (estado.k < K) $("pausa").textContent = "Continuar";
+}
+
 atualizaPainel();
+atualizaVel();
+estado = preparaEstado(); desenha(estado);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (estado) desenha(estado); });
 iniciar();
 </script>
 </body>
