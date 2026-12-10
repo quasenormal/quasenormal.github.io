@@ -35,6 +35,9 @@ h2 { font-size: 1.02rem; color: var(--marinho); margin: 24px 0 6px; }
 .veloc span { color: var(--suave); }
 .previsao { font-size: .95rem; background: var(--ambar-claro); border: 1px solid #e9d690;
             border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.previsao[hidden] { display: none; }
+.palpite { font-size: .95rem; background: var(--azul-claro); border: 1px solid var(--borda);
+           border-radius: 12px; padding: 10px 12px; margin: 14px 0; }
 .botoes { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; align-items: center; }
 .botoes button { border: 0; border-radius: 10px; padding: 12px 22px; font-size: 1rem; font-weight: 600;
          cursor: pointer; font-family: inherit; }
@@ -73,6 +76,13 @@ details pre { background: #141a24; color: #d7e3f0; border-radius: 12px; padding:
               overflow-x: auto; white-space: pre-wrap; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
 details.eq div { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 8px 12px; font-size: .92rem; }
 details.eq p { margin: 6px 0; }
+details.estudo > div { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 8px 14px;
+                       font-size: .92rem; margin-top: 6px; }
+details.estudo h3 { font-size: .95rem; color: var(--marinho); margin: 12px 0 4px; }
+details.estudo p { margin: 6px 0; }
+details.estudo ol { margin: 6px 0; padding-left: 22px; }
+details.estudo li { margin: 10px 0; }
+details.estudo details { margin-top: 4px; font-size: .9rem; }
 .f { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: .88rem; white-space: nowrap; }
 .box { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: .92rem; }
 footer { color: var(--suave); font-size: .85rem; margin-top: 24px; border-top: 1px solid var(--borda); padding-top: 12px; }

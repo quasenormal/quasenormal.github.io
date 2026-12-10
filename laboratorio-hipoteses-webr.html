@@ -37,6 +37,8 @@ fica abaixo do nível do teste, o pesquisador diz "há efeito". O gráfico de ci
 da vez. O gráfico do meio junta os p-valores de todos os pesquisadores, e o gráfico de baixo junta os efeitos
 que eles encontraram.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Suponha que o efeito existe, mas é pequeno: a média da população, que esta página chama de efeito verdadeiro, é 0,2. Cada pesquisador sorteia 30 valores e usa o nível do teste de 5%. Você acha que quase todos, cerca de metade ou menos de um quarto dos 1.000 pesquisadores vão dizer "há efeito"? Escolha o efeito verdadeiro 0,2, o tamanho de amostra n = 30 e o nível do teste de 5%. Depois, aperte Rodar.</div>
+
 <h2>1. Escolha o efeito verdadeiro</h2>
 <div class="ctl">O efeito verdadeiro é a média da população, e a população tem desvio-padrão 1. O valor 0 quer
 dizer que não há efeito nenhum. O valor 0,2 é um efeito pequeno, 0,5 é um efeito médio e 0,8 é um efeito grande.
@@ -51,8 +53,6 @@ Os pesquisadores não sabem qual é o efeito verdadeiro, mas você sabe.</div>
 <div class="ctl">O nível do teste é a chance, escolhida de antemão, de o teste dizer "há efeito" quando não há
 efeito nenhum.</div>
 <div class="opcoes" id="as"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -73,12 +73,28 @@ efeito nenhum.</div>
       <div class="big" id="res_est">—</div>
       <p class="nota" id="nota_est"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim"></canvas>
   <details class="lista" id="lista"><summary>Ver o efeito e o p-valor de cada pesquisador</summary><pre id="lista_txt"></pre></details>
 </div>
 
 <details class="eq"><summary>A conta por trás do p-valor</summary><div id="eq_txt"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia o capítulo 12, "Testes de Hipóteses".</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch4-fund-inf.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 4.3 do capítulo 4, "Fundamentos para Inferência". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o efeito verdadeiro, o tamanho de cada amostra e o nível do teste, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>O efeito verdadeiro é 0 e o nível do teste é 5%. Dos 1.000 pesquisadores, quantos devem dizer "há efeito"? Escolha na página o efeito verdadeiro 0, o nível do teste de 5% e qualquer n, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê".</li>
+  <li>Um pesquisador sorteou 30 valores (n = 30). Nessa amostra, ele encontrou média 0,5 e desvio-padrão 1. Calcule o t desse pesquisador. Depois, escolha n = 30 e nível de 5%, abra "A conta por trás do p-valor" e veja para que valores de t o pesquisador diz "há efeito". Esse pesquisador diz "há efeito"? Depois, escolha o nível de 1%, veja os novos valores de t e responda de novo se esse pesquisador diz "há efeito".
+  <details><summary>Ver a resposta do exercício 2</summary><p>O t desse pesquisador é 0,5 ÷ (1 ÷ √30) = 2,74. Com nível de 5%, o pesquisador diz "há efeito" quando t fica acima de 2,05 ou abaixo de −2,05. Como 2,74 está acima de 2,05, esse pesquisador diz "há efeito". Com nível de 1%, o pesquisador diz "há efeito" quando t fica acima de 2,76 ou abaixo de −2,76. Como 2,74 está entre −2,76 e 2,76, esse pesquisador não diz "há efeito".</p></details></li>
+  <li>Escolha o efeito verdadeiro 0,2 e o nível de 5%. Escolha, um de cada vez, cada n da página. Para cada n, aperte Rodar e anote a porcentagem dos pesquisadores que, segundo a teoria, dizem "há efeito". Essa porcentagem aparece no texto "O que a teoria prevê". Entre os botões de n da página, qual é o menor n em que essa porcentagem passa de 80%?</li>
+  <li>Escolha o efeito verdadeiro 0,2, n = 30 e nível de 5%. Antes de rodar, pense só nos pesquisadores que disserem "há efeito". A média dos efeitos que esses pesquisadores encontraram será menor, igual ou maior do que 0,2? Aperte Rodar e leia, no texto "Previsto e observado", o trecho que começa com "Repare no gráfico de baixo".</li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -125,9 +141,9 @@ const PODER = {
 // o valor de t a partir do qual o teste diz "há efeito" (quantil da distribuição t com n − 1 graus de liberdade)
 const TCRIT = {
   10:  { 0.01: 3.250, 0.05: 2.262, 0.10: 1.833 },
-  30:  { 0.01: 2.756, 0.05: 2.045, 0.10: 1.699 },
+  30:  { 0.01: 2.756, 0.05: 2.0452, 0.10: 1.699 },
   100: { 0.01: 2.626, 0.05: 1.984, 0.10: 1.660 },
-  500: { 0.01: 2.586, 0.05: 1.965, 0.10: 1.648 },
+  500: { 0.01: 2.586, 0.05: 1.9647, 0.10: 1.648 },
 };
 const K = 1000;              // quantos pesquisadores
 const FAIXA = [-3.2, 4.0];   // o trecho do eixo que o gráfico da população mostra
@@ -179,6 +195,8 @@ function codigoR() {
 }
 
 // ---------- painel: textos que mudam com os parâmetros ----------
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   document.querySelectorAll("#ds button").forEach(b => b.classList.toggle("ativo", parseFloat(b.dataset.v) === d));
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
@@ -188,15 +206,15 @@ function atualizaPainel() {
     $("previsao").innerHTML = `<b>O que a teoria prevê:</b> como você escolheu o efeito verdadeiro 0, não há efeito, e todo pesquisador que disser "há efeito" ` +
       `estará enganado. Mesmo assim, cerca de <b>${pct(a)}</b> dos pesquisadores, uns ${esperado} de ${fmtInt(K)}, devem dizer que há efeito, ` +
       `porque essa é a chance escolhida no nível do teste. No gráfico do meio, os p-valores devem se espalhar por igual entre 0 e 1.`;
-    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro 0, não há efeito, e todos esses pesquisadores estão enganados. A teoria prevê que cerca de ${esperado} de ${fmtInt(K)} pesquisadores digam "há efeito".`;
+    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro 0, não há efeito, e todos esses pesquisadores estão enganados.` + (revelado ? ` A teoria prevê que cerca de ${esperado} de ${fmtInt(K)} pesquisadores digam "há efeito".` : ``);
   } else {
     $("previsao").innerHTML = `<b>O que a teoria prevê:</b> como você escolheu o efeito verdadeiro ${fmt(d, 1)}, há efeito. Com n = ${n} e nível de ${pct(a)}, ` +
       `<b>${pct(p)}</b> dos pesquisadores, uns ${fmtInt(esperado)} de ${fmtInt(K)}, devem dizer "há efeito". Essa chance de o teste encontrar ` +
       `um efeito que existe se chama poder do teste. ` +
       (p < 0.995 ? `Os outros ${pct(1 - p)} não encontram o efeito, embora ele exista.` : `Quase nenhum pesquisador deixa de encontrar o efeito.`);
-    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro ${fmt(d, 1)}, há efeito, e todos esses pesquisadores estão certos. A teoria prevê que cerca de ${fmtInt(esperado)} de ${fmtInt(K)} pesquisadores digam "há efeito".`;
+    $("nota_taxa").textContent = `Como você escolheu o efeito verdadeiro ${fmt(d, 1)}, há efeito, e todos esses pesquisadores estão certos.` + (revelado ? ` A teoria prevê que cerca de ${fmtInt(esperado)} de ${fmtInt(K)} pesquisadores digam "há efeito".` : ``);
   }
-  $("nota_est").textContent = `Este número é a média dos efeitos encontrados pelos pesquisadores até agora. A teoria prevê que essa média fique perto de ${fmt(d, 1)}, que é o efeito verdadeiro.`;
+  $("nota_est").textContent = `Este número é a média dos efeitos encontrados pelos pesquisadores até agora.` + (revelado ? ` A teoria prevê que essa média fique perto de ${fmt(d, 1)}, que é o efeito verdadeiro.` : ``);
   const t = TCRIT[n][a];
   $("eq_txt").innerHTML = `<p>O pesquisador calcula a média dos n valores, <span class="f">x̄</span>, e o desvio-padrão deles,
     <span class="f">s</span>. Depois, ele calcula <span class="f">t = x̄ ÷ (s ÷ √n)</span>. O número t diz quantas vezes o erro-padrão
@@ -209,6 +227,7 @@ function atualizaPainel() {
     ${Math.round((1 - a) * 100)}% de confiança ia da média da amostra menos ${fmt(t, 2)} erros-padrão até a média da amostra mais
     ${fmt(t, 2)} erros-padrão. Por isso, o pesquisador diz "há efeito" exatamente quando a faixa com
     ${Math.round((1 - a) * 100)}% de confiança calculada com a amostra dele não contém o zero.</p>`;
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function limpaCartoes() { $("res_taxa").textContent = "—"; $("res_est").textContent = "—"; }
@@ -217,6 +236,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica = null;
   limpaCartoes();
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -331,6 +351,7 @@ function escreveVerifica(res) {
       `A linha tracejada mostra a altura que as barras teriam se não houvesse efeito. Como neste caso há efeito, os p-valores se acumulam perto de zero.`;
   }
   $("verifica").innerHTML = t;
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação: um pesquisador de cada vez ----------

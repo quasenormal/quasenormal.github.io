@@ -36,6 +36,8 @@ A cada pesquisa, o gráfico de cima mostra os n valores, a média deles e a faix
 Depois, a faixa desce para o gráfico de baixo, onde as 100 faixas vão se empilhando. Mude o nível de confiança e o n
 e veja o que muda.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Com 95% de confiança, se cada pesquisa sortear 500 valores em vez de 10, mais faixas vão conter a média verdadeira? Escolha 95% de confiança e n = 10 e aperte Rodar. Depois, escolha n = 500 e aperte Rodar de novo. Veja se o número de faixas que contêm a média verdadeira mudou de n = 10 para n = 500. Veja também se a largura média das faixas mudou.</div>
+
 <h2>1. Escolha o nível de confiança</h2>
 <div class="ctl">O nível de confiança diz quantas de cada 100 pesquisas devem calcular uma faixa que
 contém a média verdadeira.</div>
@@ -44,8 +46,6 @@ contém a média verdadeira.</div>
 <h2>2. Escolha o tamanho de cada pesquisa</h2>
 <div class="ctl"><b>n</b> é o número de valores que cada pesquisa sorteia.</div>
 <div class="opcoes" id="ns"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -66,6 +66,7 @@ contém a média verdadeira.</div>
       <div class="big" id="res_largura">—</div>
       <p class="nota" id="nota_largura"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim"></canvas>
   <details class="lista" id="lista"><summary>Ver a lista das faixas calculadas pelas pesquisas</summary><pre id="lista_txt"></pre></details>
@@ -83,6 +84,20 @@ contém a média verdadeira.</div>
   2 erros-padrão da média verdadeira, então a média verdadeira está a menos de 2 erros-padrão da média da amostra.
   A faixa reúne exatamente os valores que estão a menos de 2 erros-padrão da média da amostra. Como a pesquisa não conhece <span class="f">σ</span>, ela usa <span class="f">s</span>
   no lugar, e por isso o multiplicador fica um pouco acima de 2 quando n é pequeno.</p>
+</div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia, no capítulo 11, "Estimação", a parte sobre intervalos de confiança.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch4-fund-inf.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 4.2 do capítulo 4, "Fundamentos para Inferência". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o nível de confiança e o tamanho de cada pesquisa, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Calcule a largura da faixa com 95% de confiança e n = 100. A largura da faixa é a distância entre o valor mais baixo e o valor mais alto da faixa. Use o multiplicador 1,98 e o desvio-padrão 10. Depois, escolha 95% de confiança e n = 100 na página, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê".</li>
+  <li>A página faz 100 pesquisas a cada vez que você aperta Rodar, e cada pesquisa calcula uma faixa. Com 80% de confiança, quantas dessas 100 faixas não devem conter a média verdadeira? Aperte Rodar três vezes e anote, em cada vez, quantas faixas vermelhas apareceram. As faixas vermelhas são as que não contêm a média verdadeira. Explique por que esse número muda de uma vez para a outra.</li>
+  <li>Com 95% de confiança, qual n deixa a largura da faixa igual a 2? Use o multiplicador 2 e o desvio-padrão 10. A página não tem botão para o n que você vai encontrar. Confira a sua conta na resposta abaixo.
+  <details><summary>Ver a resposta do exercício 3</summary><p>A largura da faixa é 2 vezes o multiplicador vezes o erro-padrão. O erro-padrão é 10 ÷ √n. Então a largura da faixa é 2 × 2 × 10 ÷ √n, que é igual a 40 ÷ √n. Para a largura ser 2, √n precisa ser 20, e n precisa ser 400. Você pode conferir na página que essa resposta faz sentido. Com n = 100, a página mostra uma largura perto de 4. Com n = 500, a página mostra uma largura perto de 1,75. A largura 2 fica entre essas duas larguras, e n = 400 fica entre 100 e 500.</p></details></li>
+</ol>
 </div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
@@ -170,6 +185,8 @@ function codigoR() {
 }
 
 // ---------- painel: textos que mudam com os parâmetros ----------
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   document.querySelectorAll("#niveis button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === nivel));
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
@@ -180,8 +197,9 @@ function atualizaPainel() {
     `${fmtC(t, 2)} × 10 ÷ √${n} acima dela. Por isso a largura fica em torno de 2 × ${fmtC(t, 2)} × 10 ÷ √${n} = <b>${fmt(larg)}</b>. ` +
     `Nessa conta, ${fmtC(t, 2)} é o multiplicador que garante ${nivel}% de confiança com pesquisas de ${n} valores, ` +
     `e 10 é o desvio-padrão da população.`;
-  $("nota_captura").textContent = `Este número conta quantas das pesquisas já feitas calcularam uma faixa que contém a média verdadeira. A teoria prevê cerca de ${nivel} de 100.`;
-  $("nota_largura").textContent = `Este número é a largura média das faixas das pesquisas já feitas. A teoria prevê cerca de ${fmt(larg)}.`;
+  $("nota_captura").textContent = `Este número conta quantas das pesquisas já feitas calcularam uma faixa que contém a média verdadeira.` + (revelado ? ` A teoria prevê cerca de ${nivel} de 100.` : ``);
+  $("nota_largura").textContent = `Este número é a largura média das faixas das pesquisas já feitas.` + (revelado ? ` A teoria prevê cerca de ${fmt(larg)}.` : ``);
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function limpaCartoes() { $("res_captura").textContent = "—"; $("res_largura").textContent = "—"; }
@@ -190,6 +208,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica = null;
   limpaCartoes();
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -284,6 +303,7 @@ function escreveVerifica(res) {
     `primeira à centésima. Aperte Rodar de novo: saem outras 100 pesquisas, com outras faixas, e o número de faixas verdes varia ` +
     `em torno de ${nivel}.`;
   $("verifica").innerHTML = t;
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação: uma pesquisa de cada vez, a faixa dela descendo para o gráfico de baixo ----------

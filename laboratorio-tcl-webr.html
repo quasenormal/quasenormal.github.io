@@ -41,14 +41,14 @@ A cada amostra, o gráfico de cima mostra os n valores e a média deles; essa m�
 baixo, onde as 1.000 médias vão formando um desenho. Mude a população e o n e veja o que acontece com
 esse desenho.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Na população 3 da lista abaixo, que se chama exponencial, a maioria dos valores fica perto de zero e poucos valores são grandes. Com amostras de 5 valores dessa população, as médias já formam um sino? Escolha a população 3 e o tamanho de amostra n = 5 e aperte Rodar. Depois, escolha n = 100 e aperte Rodar de novo. Compare o desenho que as médias formam no gráfico de baixo com n = 5 com o desenho que elas formam com n = 100.</div>
+
 <h2>1. Escolha a população</h2>
 <div class="cenarios" id="cenarios"></div>
 
 <h2>2. Escolha o tamanho da amostra</h2>
 <div class="ctl"><b>n</b> é o número de valores que entram em cada amostra. A simulação sorteia 1.000 amostras desse tamanho.</div>
 <div class="opcoes" id="ns"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -69,6 +69,7 @@ esse desenho.</p>
       <div class="big" id="res_desvio">—</div>
       <p class="nota" id="nota_desvio"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim"></canvas>
   <details class="lista" id="lista"><summary>Ver a lista das médias sorteadas</summary><pre id="lista_txt"></pre></details>
@@ -83,6 +84,20 @@ esse desenho.</p>
   <p>Em consequência, cerca de 95% das médias de amostras caem entre <span class="f">μ − 2σ ÷ √n</span> e
   <span class="f">μ + 2σ ÷ √n</span>. O próximo passo da trilha, os intervalos de confiança, usa esse fato ao
   contrário: parte de uma média observada para dizer onde a média da população deve estar.</p>
+</div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia, no capítulo 10, "Introdução à Inferência Estatística", a parte sobre a distribuição amostral da média.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch4-fund-inf.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, as seções 4.1 e 4.4 do capítulo 4, "Fundamentos para Inferência". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, a população e o tamanho da amostra, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Na população Bernoulli com p = 0,2, cada valor sorteado é 1 com probabilidade 0,2 e é 0 com probabilidade 0,8. O desvio-padrão dessa população é 0,4. Calcule o erro-padrão da média de amostras com n = 100. Depois, escolha essa população e esse n na página, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê".</li>
+  <li>Com a população e o n do exercício 1, calcule os dois valores entre os quais devem cair cerca de 95% das médias das amostras. Aperte Rodar e veja, no gráfico de baixo, se quase todas as barras ficam entre esses dois valores.</li>
+  <li>Uma pesquisa eleitoral entrevista 2.000 pessoas. Na população, 50% dos eleitores votam em um certo candidato. Cada eleitor vale 1 se vota nesse candidato e vale 0 se não vota. Por isso, essa população é uma Bernoulli com p = 0,5, e o desvio-padrão dela é 0,5. A fração dos entrevistados que dizem votar no candidato é a média de uma amostra de 2.000 valores dessa população. Calcule o erro-padrão dessa fração. Depois, calcule quanto valem 2 erros-padrão. As pesquisas eleitorais chamam esse valor de margem de erro.
+  <details><summary>Ver a resposta do exercício 3</summary><p>O erro-padrão é 0,5 ÷ √2.000 = 0,011. Dois erros-padrão valem 0,022. A margem de erro da pesquisa é, portanto, de cerca de 2 pontos percentuais para cima ou para baixo da porcentagem que a pesquisa encontrou.</p></details></li>
+</ol>
 </div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
@@ -202,6 +217,8 @@ function codigoR() {
 }
 
 // ---------- painel: textos que mudam com os parâmetros ----------
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   const temTeoria = popAtual.mu !== null;
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
@@ -220,12 +237,13 @@ function atualizaPainel() {
   }
   $("lbl_centro").textContent = temTeoria ? "CENTRO DAS MÉDIAS" : "MEDIANA DAS MÉDIAS";
   $("nota_centro").textContent = temTeoria
-    ? `Este número é a média das médias já sorteadas. A teoria prevê μ = ${fmt(popAtual.mu)}.`
+    ? `Este número é a média das médias já sorteadas.` + (revelado ? ` A teoria prevê μ = ${fmt(popAtual.mu)}.` : ``)
     : `Este número é a mediana das médias já sorteadas. Aqui a média das médias muda muito de uma rodada para outra, e a mediana muda pouco.`;
   $("lbl_desvio").textContent = temTeoria ? "LARGURA DO SINO (ERRO-PADRÃO)" : "LARGURA (INTERVALO INTERQUARTIL)";
   $("nota_desvio").textContent = temTeoria
-    ? `Este número é o desvio-padrão das médias já sorteadas. A teoria prevê σ ÷ √n = ${fmt(ep(popAtual, n))}.`
-    : `Este número é o intervalo interquartil das médias já sorteadas. A teoria prevê ${fmt(popAtual.iqr)}, para qualquer n.`;
+    ? `Este número é o desvio-padrão das médias já sorteadas.` + (revelado ? ` A teoria prevê σ ÷ √n = ${fmt(ep(popAtual, n))}.` : ``)
+    : `Este número é o intervalo interquartil das médias já sorteadas.` + (revelado ? ` A teoria prevê ${fmt(popAtual.iqr)}, para qualquer n.` : ``);
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function limpaCartoes() { $("res_centro").textContent = "—"; $("res_desvio").textContent = "—"; }
@@ -234,6 +252,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica = null;
   limpaCartoes();
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -340,6 +359,7 @@ function escreveVerifica(res) {
       `<b>Nos gráficos:</b> embaixo, as médias se espalham por todo o eixo, como a própria população, em vez de se juntar num sino.`;
   }
   $("verifica").innerHTML = t;
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação: uma amostra de cada vez, a média dela caindo no gráfico de baixo ----------
