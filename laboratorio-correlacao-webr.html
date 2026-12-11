@@ -337,19 +337,34 @@ function p2Desatualiza() {
 }
 // a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
 let p2Revelado = false;
+// Quanto a habilidade ainda sobe, por ano a mais de escolaridade, DENTRO de cada terço de habilidade (baixa, média, alta).
+// Os grupos são terços, e dentro de um terço a habilidade ainda varia junto com a escolaridade. Valores calculados por
+// simulação com 6 milhões de pessoas, para cada opção de "quanto a habilidade anda junto com a escolaridade".
+const P2_DENTRO = { 0: [0, 0, 0], 0.5: [0.22, 0.06, 0.22], 1: [0.66, 0.24, 0.66] };
+function p2Dentro(b1, b2, dl) { return P2_DENTRO[dl].map(c => b1 + b2 * c); }
 function p2Atualiza() {
   const b1 = p2b1.get(), b2 = p2b2.get(), dl = p2dl.get(), e = p2etapa.get();
-  const vies = b2 * dl;
-  $("p2previsao").innerHTML = `<b>O que a teoria prevê:</b> dentro de um grupo de pessoas com habilidade parecida, a reta ` +
-    `que liga salário a escolaridade tem inclinação perto de <b>${fmt(b1)}</b>, que é o efeito real que você escolheu. ` +
-    `A reta que ignora os grupos tem inclinação perto de <b>${fmt(b1 + vies)}</b>: o efeito real mais ${fmt(b2)} (quanto a ` +
-    `habilidade aumenta o salário) × ${fmt(dl)} (quanto a habilidade anda com a escolaridade) = ${fmt(vies)}, que é o ` +
-    `pedaço que vem da habilidade.` +
-    (vies === 0 ? ` Aqui esse pedaço é zero: as duas retas devem coincidir.` : ``);
+  const vies = b2 * dl, dentro = p2Dentro(b1, b2, dl);
+  $("p2previsao").innerHTML = vies === 0
+    ? `<b>O que a teoria prevê:</b> dentro de um grupo de pessoas com habilidade parecida, a reta ` +
+      `que liga salário a escolaridade tem inclinação perto de <b>${fmt(b1)}</b>, que é o efeito real que você escolheu. ` +
+      `A reta que ignora os grupos tem inclinação perto de <b>${fmt(b1 + vies)}</b>. Essa inclinação soma dois pedaços. ` +
+      `O primeiro é o efeito real da escolaridade, ${fmt(b1)}. O segundo é o pedaço que vem da habilidade, que vale ` +
+      `${fmt(b2)} (quanto a habilidade aumenta o salário) × ${fmt(dl)} (quanto a habilidade anda junto com a escolaridade) ` +
+      `= ${fmt(vies)}. Aqui esse pedaço é zero, e as duas retas devem coincidir.`
+    : `<b>O que a teoria prevê:</b> a reta que ignora os grupos tem inclinação perto de <b>${fmt(b1 + vies)}</b>. Essa inclinação ` +
+      `soma dois pedaços. O primeiro é o efeito real da escolaridade, ${fmt(b1)}. O segundo é o pedaço que vem da habilidade, ` +
+      `que vale ${fmt(b2)} (quanto a habilidade aumenta o salário) × ${fmt(dl)} (quanto a habilidade anda junto com a ` +
+      `escolaridade) = ${fmt(vies)}. Dentro de cada grupo, da habilidade baixa à alta, ` +
+      `a reta tem inclinação perto de <b>${dentro.map(fmt).join(" · ")}</b>. Esses números ficam entre o efeito real e a ` +
+      `inclinação da reta que ignora os grupos. Eles não chegam ao efeito real porque, dentro de cada grupo, as pessoas têm ` +
+      `habilidade parecida, mas não igual, e quem tem mais habilidade ainda tem mais escolaridade. No grupo de habilidade ` +
+      `média, as pessoas têm habilidade mais parecida entre si, e por isso a inclinação desse grupo fica mais perto do efeito ` +
+      `real. A conta formal da etapa 5 tira todo o pedaço que vem da habilidade e chega perto de ${fmt(b1)}.`;
   const formal = e === 5;
   $("p2lbl_a").textContent = formal ? "INCLINAÇÃO DESCONTADA A HABILIDADE" : "INCLINAÇÃO DENTRO DE CADA GRUPO";
   $("p2lbl_b").textContent = formal ? "EFEITO REAL ESCOLHIDO" : "INCLINAÇÃO IGNORANDO OS GRUPOS";
-  $("p2nota_a").textContent = !p2Revelado ? `` : (formal ? `Previsto: ${fmt(b1)}.` : `Previsto: perto de ${fmt(b1)} em cada grupo.`);
+  $("p2nota_a").textContent = !p2Revelado ? `` : (formal ? `Previsto: ${fmt(b1)}.` : (vies === 0 ? `Previsto: perto de ${fmt(b1)} em cada grupo.` : (e === 1 ? `Previsto: perto de ${fmt(dentro[0])} no grupo de habilidade baixa.` : `Previsto: perto de ${dentro.slice(0, Math.min(e, 3)).map(fmt).join(" · ")}, da habilidade baixa à ${e === 2 ? "média" : "alta"}.`)));
   $("p2nota_b").textContent = formal ? `O valor que você escolheu no mundo.` : (e === 4 ? (p2Revelado ? `Previsto: ${fmt(b1 + vies)}.` : ``) : `Aparece na etapa 4.`);
   $("p2previsao").hidden = !p2Revelado;
   atualizaCodigo();
@@ -426,10 +441,17 @@ async function p2Rodar() {
     if (r) {
       if (e <= 3) {
         $("p2res_a").textContent = r.slice(1).map(fmt).join(" · "); $("p2res_b").textContent = "—";
-        $("p2verifica").innerHTML = `<b>No gráfico:</b> dentro de cada cor, as pessoas têm habilidade parecida, e a reta ` +
-          `mostra só o quanto a escolaridade aumenta o salário. ` +
-          (e === 1 ? `A inclinação ficou em ${fmt(r[1])}, perto do efeito real, ${fmt(b1)}. `
-                   : `A inclinação de cada grupo, da habilidade baixa à alta, ficou em ${r.slice(1).map(fmt).join(" · ")}, perto do efeito real, ${fmt(b1)}. `) +
+        $("p2verifica").innerHTML = (b2 * dl === 0
+          ? `<b>No gráfico:</b> dentro de cada cor, as pessoas têm habilidade parecida, e a reta ` +
+            `mostra só o quanto a escolaridade aumenta o salário. ` +
+            (e === 1 ? `A inclinação ficou em ${fmt(r[1])}, perto do efeito real, ${fmt(b1)}. `
+                     : `A inclinação de cada grupo, da habilidade baixa à alta, ficou em ${r.slice(1).map(fmt).join(" · ")}, perto do efeito real, ${fmt(b1)}. `)
+          : `<b>No gráfico:</b> dentro de cada cor, as pessoas têm habilidade parecida, mas não igual. ` +
+            (e === 1 ? `A inclinação ficou em ${fmt(r[1])}. `
+                     : `A inclinação de cada grupo, da habilidade baixa à ${e === 2 ? "média" : "alta"}, ficou em ${r.slice(1).map(fmt).join(" · ")}. `) +
+            `O efeito real é ${fmt(b1)}, e a reta que ignora os grupos tem inclinação perto de ${fmt(b1 + b2 * dl)}. Separar as pessoas ` +
+            `por grupo tira da inclinação uma parte do pedaço que vem da habilidade. A separação não tira tudo, porque dentro de ` +
+            `cada grupo quem tem mais habilidade ainda tem mais escolaridade. `) +
           (e < 3 ? `Vá à etapa ${e + 1}.` : `Vá à etapa 4 para ver a reta que ignora os grupos.`);
       } else if (e === 4) {
         $("p2res_a").textContent = r.slice(1, 4).map(fmt).join(" · "); $("p2res_b").textContent = fmt(r[4]);
@@ -439,9 +461,10 @@ async function p2Rodar() {
             ? `Neste mundo a habilidade não liga escolaridade a salário, então a reta vermelha fica parecida com as dos ` +
               `grupos: inclinação <b>${fmt(r[4])}</b>, contra ${r.slice(1, 4).map(fmt).join(" · ")} dentro dos grupos. `
             : `Como quem tem mais escolaridade também tem mais habilidade, e a habilidade também aumenta o salário, a reta ` +
-              `sobe mais do que a escolaridade sozinha faria subir: a inclinação é <b>${fmt(r[4])}</b>, contra ` +
-              `${r.slice(1, 4).map(fmt).join(" · ")} dentro dos grupos. A diferença é o pedaço que vem da habilidade. `) +
-          `Vá à etapa 5 para a conta formal.`;
+              `sobe mais do que o salário subiria só por causa da escolaridade. A inclinação dela é <b>${fmt(r[4])}</b>, e as inclinações ` +
+              `dentro dos grupos são ${r.slice(1, 4).map(fmt).join(" · ")}. O efeito real é ${fmt(b1)}. Separar as pessoas em três ` +
+              `grupos tira da inclinação uma parte do pedaço que vem da habilidade. A conta formal da etapa 5 tira esse pedaço inteiro. `) +
+          `Vá à etapa 5 para ver a conta formal.`;
       } else {
         $("p2res_a").textContent = fmt(r[1]); $("p2res_b").textContent = fmt(b1);
         $("p2verifica").innerHTML = `<b>A conta formal:</b> de cada pessoa tirou-se a parte da escolaridade e a parte do ` +
