@@ -44,6 +44,8 @@
 mostra os valores entrando um a um, recalcula média, mediana e desvio-padrão a cada valor novo e desenha a amostra de dois jeitos: o histograma, com uma barra para cada faixa de valores, e o boxplot, um diagrama de caixa que mostra onde fica a metade central dos valores. Antes de sortear, o gráfico mostra a população de onde
 os valores vão sair.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Na população 2 da lista abaixo, que se chama Salários, há muitos salários baixos e poucos salários muito altos. Em uma amostra de 3.000 salários dessa população, você acha que cerca de metade, bem menos da metade ou bem mais da metade dos salários fica abaixo da média da amostra? Escolha a população 2, o tamanho de amostra n = 3.000 e a opção "nenhum" para o valor absurdo. Depois, aperte Rodar e leia, no texto "Previsto e observado", a porcentagem da amostra que está abaixo da média.</div>
+
 <h2>1. Escolha a população</h2>
 <div class="cenarios" id="cenarios"></div>
 
@@ -54,8 +56,6 @@ os valores vão sair.</p>
 <h2>3. Acrescente um valor absurdo, se quiser</h2>
 <div class="ctl">Você pode acrescentar um único valor a mais, muito acima do maior valor da amostra. Ele entra por último, depois dos <b>n</b> valores sorteados.</div>
 <div class="opcoes" id="exts"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -79,11 +79,27 @@ os valores vão sair.</p>
       <div class="big" id="res_dp">—</div>
       <p class="nota">O desvio-padrão mede o quanto os valores se espalham em torno da média.</p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim1"></canvas>
   <canvas id="anim2"></canvas>
   <details class="lista" id="lista"><summary>Ver a lista dos valores sorteados</summary><pre id="lista_txt"></pre></details>
 </div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia a parte do livro sobre a média, a mediana, o desvio-padrão, os quartis e o boxplot.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch1-intro.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 1.7 do capítulo 1, "Introdução aos Bancos de Dados". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, a população, o tamanho da amostra e a opção de valor absurdo, aperte Rodar e compare a sua resposta com o texto "Previsto e observado", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Na população 4, Uniforme entre 50 e 150, todo valor entre 50 e 150 tem a mesma chance de sair. O 1º quartil é o valor que deixa um quarto dos valores abaixo dele, e o 3º quartil é o valor que deixa um quarto dos valores acima dele. Calcule a mediana, o 1º quartil e o 3º quartil dessa população. Depois, escolha a população 4, n = 3.000 e a opção "nenhum" para o valor absurdo, aperte Rodar e compare a sua resposta com a mediana e os quartis da amostra, que aparecem no texto "Previsto e observado". Veja também, no boxplot, em que valor a caixa começa e em que valor ela termina.</li>
+  <li>Uma amostra tem 30 valores, e a média deles é 100. Entra na amostra mais um valor, igual a 430. Calcule a média dos 31 valores. Depois, faça a mesma conta para uma amostra de 3.000 valores com média 100, na qual entra mais um valor, igual a 450. A resposta abaixo mostra como conferir essas duas contas na página.
+  <details><summary>Ver a resposta do exercício 2</summary><p>A soma dos 30 valores é 30 × 100 = 3.000. Com o valor novo, a soma passa a 3.430, e a média dos 31 valores é 3.430 ÷ 31 = 110,6. Um único valor fez a média subir 10,6%. Na amostra maior, a soma dos 3.000 valores é 300.000. Com o valor novo, a soma passa a 300.450, e a média dos 3.001 valores é 300.450 ÷ 3.001 = 100,1. Um valor parecido fez a média subir só 0,1%. Você pode conferir na página que essas respostas fazem sentido. Escolha a população 1, n = 30 e a opção "um valor absurdo: o maior da amostra mais 20 desvios-padrão" e aperte Rodar. A página escreve o valor acrescentado na explicação que fica acima do histograma. Esse valor muda cada vez que você aperta Rodar e costuma ficar entre 350 e 520. O texto "O efeito de um único valor entre 31" mostra uma mudança da média em torno de 10%. Depois, escolha n = 3.000 e aperte Rodar de novo. O valor acrescentado fica perto de 450, e o texto "O efeito de um único valor entre 3.001" mostra uma mudança da média perto de 0,1%.</p></details></li>
+  <li>Escolha a população 3, Dois grupos, n = 300 e a opção "nenhum" para o valor absurdo. Aperte Rodar cinco vezes e anote, a cada vez, os números dos cartões "MÉDIA" e "MEDIANA". Qual das duas medidas mudou mais de uma rodada para a outra? Explique por que isso acontece nessa população.</li>
+  <li>Escolha a população 1, que se chama Simétrica: notas de uma prova, e olhe o gráfico da população, que aparece antes de você apertar Rodar. Depois, escolha a população 4, que se chama Uniforme entre 50 e 150, e olhe o gráfico dela. Sem fazer conta, diga em qual das duas populações os valores ficam mais espalhados em torno de 100. A amostra dessa população deve ter o maior desvio-padrão. Para conferir, escolha a população 1, n = 3.000 e a opção "nenhum" para o valor absurdo, aperte Rodar e anote o número do cartão "DESVIO-PADRÃO". Depois, escolha a população 4, aperte Rodar de novo e compare o número do cartão com o número que você anotou.</li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -176,6 +192,8 @@ cat("RES", media, mediana, dp, q[1], q[2], abaixo, length(x), mean(x0), median(x
 cat("X", x, "\\n")                   # devolve os valores à página, que mostra a amostra crescendo`;
 }
 
+// o texto "O que esperar" só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde o texto de novo
+let revelado = false;
 function atualizaPainel() {
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
   document.querySelectorAll("#exts button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === ext));
@@ -188,6 +206,7 @@ function atualizaPainel() {
       `Ele é um só entre os ${fmtInt(n + 1)} valores. A média e o desvio-padrão usam todos os valores, então devem se mover; ` +
       `a mediana só depende do valor que fica no meio quando se põem todos em ordem, então quase não deve se mover.`
     : `Saem ${fmtInt(n)} valores sorteados, sem nada acrescentado. ${pop.nota}`);
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function atualizaVel() {
@@ -200,6 +219,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica1 = dica2 = null;
   limpaCartoes();
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -309,6 +329,7 @@ function escreveVerifica(r) {
   txt += ` <b>Nos gráficos:</b> as barras são a amostra e a curva vermelha é a população; no boxplot, a caixa vai do 1º ao 3º quartil, ` +
     `o traço azul é a mediana e a linha vermelha é a média. Aperte Rodar de novo e veja outra amostra da mesma população.`;
   $("verifica").innerHTML = txt;
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação: a amostra crescendo, com as medidas recalculadas a cada valor ----------

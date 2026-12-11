@@ -96,10 +96,10 @@
 
 <p class="nota" id="mundo"></p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> A cada vez que você aperta Rodar, a página sorteia dados novos e calcula de dois jeitos quanto um ano a mais de escolaridade aumenta o salário. O primeiro jeito é a regressão simples. O segundo jeito é a ferramenta, que usa só o pedaço da escolaridade que veio da bolsa. Suponha que a bolsa acrescenta só 0,30 ano de escolaridade. Qual dos dois números vai mudar mais de uma vez para a outra? Em "Quantos anos de escolaridade a bolsa acrescenta (a força do empurrão)", escolha 0,30, e deixe "nada (0)" no outro parâmetro. Aperte Rodar cinco vezes e anote, a cada vez, o número do cartão "REGRESSÃO SIMPLES" e o número do cartão "SÓ O PEDAÇO QUE VEIO DA BOLSA", que é o número da ferramenta. Depois, veja qual dos dois números mudou mais. Só depois da quinta vez, leia o texto "O que esperar", que aparece embaixo dos dois cartões.</div>
+
 <h2 id="h_mundo">1. Escolha o mundo</h2>
 <div id="controles"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -116,11 +116,25 @@
       <div class="big" id="res_b">—</div>
       <p class="nota" id="nota_b"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <div id="graficos"></div>
 </div>
 
 <details class="eq" id="detalhes"><summary>Para quem já viu as equações</summary><div id="detalhes_corpo"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>WOOLDRIDGE, J. M. <i>Introdução à Econometria: uma abordagem moderna</i>. São Paulo: Cengage Learning. Leia a parte do livro sobre variáveis instrumentais.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, os dois parâmetros da parte "1. Escolha o mundo", aperte Rodar e compare a sua resposta com o número do cartão "SÓ O PEDAÇO QUE VEIO DA BOLSA". O número aparece no cartão depois que você aperta Rodar.</p>
+<ol>
+  <li>A ferramenta desta página faz uma divisão. Ela calcula a diferença de salário médio entre quem ganhou a bolsa e quem não ganhou e divide essa diferença pela diferença de escolaridade média entre os mesmos dois grupos. Suponha que quem ganhou a bolsa tem, em média, 1,5 ano de escolaridade a mais e salário 0,75 maior do que quem não ganhou. Calcule o número que a ferramenta encontra. Depois, escolha 1,50 em "Quantos anos de escolaridade a bolsa acrescenta (a força do empurrão)" e "nada (0)" no outro parâmetro, aperte Rodar e compare a sua resposta com o número do cartão "SÓ O PEDAÇO QUE VEIO DA BOLSA".</li>
+  <li>Agora escolha 3,00 em "Quebra da condição: a bolsa também aumenta o salário por outro caminho (entra no currículo, por exemplo)" e deixe 1,50 no outro parâmetro. A bolsa passa a aumentar em 3 o salário de quem a ganhou, por um caminho que não passa pela escolaridade. A diferença de salário médio entre os dois grupos passa de 0,75 para 3,75, e a diferença de escolaridade média continua 1,5. Calcule o número que a ferramenta encontra. Antes de apertar Rodar, responda também: qual dos dois cartões vai mostrar o número mais longe de 0,5, que é o efeito verdadeiro? Aperte Rodar. Compare a sua conta com o número do cartão "SÓ O PEDAÇO QUE VEIO DA BOLSA" e veja qual dos dois cartões mostra o número mais longe de 0,5.</li>
+  <li>Um governo sorteou bolsas de estudo entre os jovens de uma cidade. Dez anos depois, quem ganhou a bolsa tinha, em média, 2 anos de escolaridade a mais e salário 300 reais maior do que quem não ganhou. Calcule, com a conta da ferramenta, quanto um ano a mais de escolaridade aumenta o salário. Depois, suponha que 100 desses 300 reais vieram por outro caminho, porque as empresas preferem contratar quem foi bolsista. Calcule de novo quanto um ano a mais de escolaridade aumenta o salário e diga para que lado a ferramenta errou. Este exercício não usa a página. Confira a sua resposta abaixo.
+  <details><summary>Ver a resposta do exercício 3</summary><p>A ferramenta divide 300 por 2 e encontra 150 reais por ano de escolaridade. Essa conta só mede o efeito da escolaridade se a bolsa não muda o salário por nenhum outro caminho. Se 100 dos 300 reais vieram por outro caminho, só 300 − 100 = 200 reais vieram da escolaridade, e um ano a mais de escolaridade aumenta o salário em 200 ÷ 2 = 100 reais. A ferramenta encontra 150 reais e, portanto, erra para cima em 50 reais.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -212,9 +226,11 @@ let parte = PARTES[0];
 let valores = {};
 let seed = Math.floor(Math.random() * 100000);
 let rodou = false;
+// a previsão só aparece depois que o aluno aperta Rodar; mudar um parâmetro ou o método esconde a previsão de novo
+let revelado = false;
 
 function montaParte(p) {
-  parte = p; valores = {}; rodou = false;
+  parte = p; valores = {}; rodou = false; revelado = false;
   document.querySelectorAll("#partes button").forEach(b => b.classList.toggle("ativa", b.dataset.id === p.id));
   $("mundo").textContent = p.mundo;
   const c = $("controles"); c.innerHTML = "";
@@ -228,7 +244,7 @@ function montaParte(p) {
       b.addEventListener("click", () => {
         valores[ctl.id] = v;
         g.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x.dataset.v === String(v)));
-        atualizaPainel(); marcaDesatualizado();
+        revelado = false; atualizaPainel(); marcaDesatualizado();
       });
       g.appendChild(b);
     });
@@ -241,9 +257,10 @@ function montaParte(p) {
 }
 function atualizaPainel() {
   $("previsao").innerHTML = parte.previsao(valores);
+  $("previsao").hidden = !revelado;
   const c = parte.cards(valores);
-  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = c.a[1];
-  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = c.b[1];
+  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = revelado ? c.a[1] : "";
+  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = revelado ? c.b[1] : "";
   $("codigoview").textContent = parte.codigo(valores, seed);
 }
 function marcaDesatualizado() {
@@ -291,6 +308,7 @@ async function rodar() {
       $("res_a").textContent = fmt(r[0]);
       $("res_b").textContent = fmt(parte.id === "did" ? r[2] : r[1]);
       $("verifica").innerHTML = parte.verifica(r, valores);
+      revelado = true; atualizaPainel();
     }
     for (const img of captura.images) {
       const cv = document.createElement("canvas");

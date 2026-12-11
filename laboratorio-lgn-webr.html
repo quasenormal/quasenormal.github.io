@@ -94,14 +94,14 @@
 <p class="nota">A simulação sorteia <b>n</b> valores da população escolhida, um a um, e recalcula a
 média a cada valor novo. Mude a população e o n e veja o que acontece.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> O desvio-padrão da amostra mede o quanto os valores sorteados se espalham em torno da média deles. Quando a amostra cresce de 10 para 10.000 valores, o desvio-padrão da amostra cai para perto de zero? Escolha a população 2 da lista abaixo, que se chama Uniforme entre 0 e 1, e n = 10 e aperte Rodar. Anote o número do cartão "DESVIO-PADRÃO DA AMOSTRA". Depois, escolha n = 10.000 e aperte Rodar de novo. Compare o número que o cartão mostra com n = 10.000 com o número que você anotou com n = 10.</div>
+
 <h2>1. Escolha a população</h2>
 <div class="cenarios" id="cenarios"></div>
 
 <h2>2. Escolha quantos valores sortear</h2>
 <div class="ctl"><b>n</b> = quantos valores entram na amostra, sorteados um a um.</div>
 <div class="opcoes" id="ns"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -122,11 +122,28 @@ média a cada valor novo. Mude a população e o n e veja o que acontece.</p>
       <div class="big" id="res_desvio">—</div>
       <p class="nota" id="nota_desvio"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <div id="graficos"></div>
   <canvas id="anim" class="escondido"></canvas>
   <details class="lista" id="lista"><summary>Ver a lista dos valores sorteados</summary><pre id="lista_txt"></pre></details>
 </div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia a parte do livro sobre a distribuição da média de uma amostra, que mostra o que acontece com a média quando o tamanho da amostra cresce.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch2-prob.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 2.1 do capítulo 2, "Probabilidade". A Lei dos Grandes Números aparece logo no começo dessa seção, no exemplo de um dado jogado muitas vezes. O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, a população e a quantidade de valores a sortear, aperte Rodar e compare a sua resposta com o cartão "MÉDIA DA AMOSTRA", que mostra a média dos valores sorteados depois que você aperta Rodar.</p>
+<ol>
+  <li>Na população 1, Bernoulli com p = 0,2, cada valor sorteado é 1 com probabilidade 0,2 e é 0 com probabilidade 0,8. Em 1.000 valores sorteados dessa população, quantos valores iguais a 1 devem sair, aproximadamente? Qual deve ser, aproximadamente, a média desses 1.000 valores? Depois, escolha a população 1 e n = 1.000 e aperte Rodar. Quando o sorteio terminar, toque na barra do valor 1, no gráfico "A amostra crescendo", para ver quantas vezes o valor 1 saiu. Compare as suas respostas com esse número e com o cartão "MÉDIA DA AMOSTRA".</li>
+  <li>Escolha a população 1, Bernoulli com p = 0,2, e n = 10. Aperte Rodar cinco vezes e anote, a cada vez, o número do cartão "MÉDIA DA AMOSTRA". Depois, escolha n = 10.000 e aperte Rodar mais cinco vezes, anotando o número do cartão a cada vez. Para cada um dos dois tamanhos de amostra, calcule a diferença entre a maior e a menor das cinco médias que você anotou. Com qual tamanho de amostra essa diferença foi menor, com 10 valores ou com 10.000 valores?</li>
+  <li>Você sorteia valores da população Bernoulli com p = 0,2, e os 10 primeiros valores saem todos iguais a 0. Um colega diz que, para a média chegar perto de 0,2, os sorteios seguintes precisam compensar esse começo e trazer mais valores iguais a 1 do que o normal. Suponha que não há compensação nenhuma e que, nos 9.990 sorteios seguintes, exatamente 20% dos valores são iguais a 1. Calcule a média dos 10.000 valores. O colega tem razão?
+  <details><summary>Ver a resposta do exercício 3</summary><p>Vinte por cento de 9.990 são 1.998 valores iguais a 1. A soma dos 10.000 valores é 1.998, e a média deles é 1.998 ÷ 10.000 = 0,1998. A média ficou muito perto de 0,2 sem compensação nenhuma, e por isso o colega não tem razão. Os sorteios seguintes não compensam os 10 zeros do começo. Esses 10 valores pesam cada vez menos na média, porque os outros valores se acumulam.</p></details></li>
+  <li>Em uma roleta com 37 casas, 18 casas são vermelhas. Quem aposta R$ 1 no vermelho ganha R$ 1 se sair uma casa vermelha e perde R$ 1 se sair qualquer outra casa. Calcule quanto o apostador ganha ou perde por aposta, em média. Depois, use a Lei dos Grandes Números para dizer quanto, aproximadamente, o cassino terá ganhado depois de 1.000.000 de apostas como essa.
+  <details><summary>Ver a resposta do exercício 4</summary><p>O apostador ganha R$ 1 com probabilidade 18 ÷ 37 e perde R$ 1 com probabilidade 19 ÷ 37. Em média, o resultado de uma aposta é 18 ÷ 37 − 19 ÷ 37 = −1 ÷ 37, isto é, cerca de −R$ 0,027. O apostador perde, em média, cerca de 2,7 centavos por aposta. Pela Lei dos Grandes Números, a média dos resultados de 1.000.000 de apostas fica muito perto de −R$ 0,027. Por isso, depois de 1.000.000 de apostas, os apostadores terão perdido cerca de 1.000.000 × R$ 0,027 = R$ 27.000, e esse valor é o ganho do cassino. O cassino perde quase metade das apostas, uma a uma, e mesmo assim ganha no total.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -239,6 +256,8 @@ legend("topright", bty = "n", lty = 2, lwd = 2, col = "red", legend = "média da
 }
 
 // ---------- painel: textos que mudam com os controles ----------
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   const temTeoria = popAtual.mu !== null;
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
@@ -250,10 +269,9 @@ function atualizaPainel() {
     $("previsao").innerHTML = `<b>O que a teoria prevê:</b> nada. A Cauchy não tem média, e a lei dos grandes ` +
       `números não se aplica: a média dos valores sorteados não assenta em lugar nenhum, por maior que seja n.`;
   }
-  $("nota_centro").textContent = temTeoria ? `Média dos ${fmtInt(n)} valores. Previsto: μ = ${fmt(popAtual.mu)}.`
-                                           : `Média dos ${fmtInt(n)} valores. Previsto: nenhum valor.`;
-  $("nota_desvio").textContent = temTeoria ? `Desvio-padrão dos ${fmtInt(n)} valores. Previsto: σ = ${fmt(popAtual.sd)}.`
-                                           : `Desvio-padrão dos ${fmtInt(n)} valores. Previsto: nenhum valor.`;
+  $("nota_centro").textContent = `Média dos ${fmtInt(n)} valores.` + (revelado ? (temTeoria ? ` Previsto: μ = ${fmt(popAtual.mu)}.` : ` Previsto: nenhum valor.`) : ``);
+  $("nota_desvio").textContent = `Desvio-padrão dos ${fmtInt(n)} valores.` + (revelado ? (temTeoria ? ` Previsto: σ = ${fmt(popAtual.sd)}.` : ` Previsto: nenhum valor.`) : ``);
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function marcaDesatualizado() {
@@ -270,7 +288,7 @@ POPS.forEach((p, i) => {
     popAtual = p;
     document.querySelectorAll(".cenarios button").forEach(x => x.classList.remove("ativo"));
     b.classList.add("ativo");
-    atualizaPainel(); marcaDesatualizado();
+    revelado = false; atualizaPainel(); marcaDesatualizado();
   });
   $("cenarios").appendChild(b);
   if (i === 0) b.classList.add("ativo");
@@ -278,7 +296,7 @@ POPS.forEach((p, i) => {
 NS.forEach(v => {
   const b = document.createElement("button");
   b.textContent = fmtInt(v); b.dataset.v = v;
-  b.addEventListener("click", () => { n = v; atualizaPainel(); atualizaVel(); marcaDesatualizado(); });
+  b.addEventListener("click", () => { n = v; revelado = false; atualizaPainel(); atualizaVel(); marcaDesatualizado(); });
   $("ns").appendChild(b);
 });
 $("rodar").addEventListener("click", () => rodar());
@@ -344,6 +362,7 @@ async function rodar() {
           `Aperte Rodar de novo: a linha azul faz outro caminho, mas chega ao mesmo destino, a média da população.`
         : `<b>A média não assenta:</b> a cada valor extremo ela dá um salto, e isso continua acontecendo por maior ` +
           `que seja n. Aperte Rodar de novo e verá outro caminho, sem destino.`;
+      revelado = true; atualizaPainel();
     }
     for (const img of captura.images) {
       const cv = document.createElement("canvas");

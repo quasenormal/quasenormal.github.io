@@ -99,6 +99,8 @@
   escolhida, na quantidade que você escolher, e desenha um ponto para cada par. Depois de olhar
   alguns gráficos, aperte "Me teste": a página esconde a correlação e você chuta o valor.</p>
 
+  <div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Suponha que a correlação na população é 0, isto é, que uma variável não diz nada sobre a outra. A página vai sortear 30 pares de valores dessa população, várias vezes. A correlação calculada em 30 pares fica tão perto de 0 quanto a correlação calculada em 3.000 pares? Escolha a correlação 0,00 e 30 pares e aperte Rodar cinco vezes. A cada vez, anote o número do cartão "CORRELAÇÃO NA AMOSTRA". Depois, escolha 3.000 pares, aperte Rodar mais cinco vezes e anote de novo o número do cartão a cada vez. Compare os cinco números que você anotou com 30 pares com os cinco números que você anotou com 3.000 pares.</div>
+
   <h2>1. Escolha a correlação</h2>
   <div class="opcoes" id="p1rs"></div>
 
@@ -148,8 +150,6 @@
   <h2>2. Escolha a etapa</h2>
   <div class="opcoes" id="p2etapas"></div>
 
-  <div class="previsao" id="p2previsao"></div>
-
   <div class="botoes">
     <button id="p2rodar" class="principal" disabled>carregando o R…</button>
     <span class="nota" style="margin:0">Cada clique faz um sorteio novo.</span>
@@ -165,10 +165,25 @@
         <div class="big" id="p2res_b">—</div>
         <p class="nota" id="p2nota_b"></p></div>
     </div>
+    <div class="previsao" id="p2previsao" hidden></div>
     <div class="verifica" id="p2verifica"></div>
     <div class="graficos" id="p2graficos"></div>
   </div>
 </div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia a parte do livro sobre a associação entre duas variáveis quantitativas, que trata do gráfico de dispersão e do coeficiente de correlação.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch7-reg-simples.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 7.1 do capítulo 7, "Introdução à Regressão Linear". A correlação aparece na parte 7.1.4 dessa seção. O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o mundo e a etapa da parte 2, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece na parte 2 depois que você aperta Rodar.</p>
+<ol>
+  <li>Um gráfico tem correlação -0,90 e outro gráfico tem correlação 0,50. Em qual dos dois gráficos os pontos ficam mais perto da reta vermelha, isto é, em qual deles o valor de uma variável diz mais sobre o valor da outra? Na parte 1 da página, escolha a correlação -0,90 e 300 pares, aperte Rodar e observe o quanto os pontos se afastam da reta vermelha. Depois, escolha a correlação 0,50, aperte Rodar de novo e veja em qual dos dois gráficos os pontos ficaram mais perto da reta.</li>
+  <li>Na parte 1 da página, escolha 300 pares e aperte "Me teste" dez vezes. A cada vez, escolha, entre os valores que a página oferece, a correlação que você acha que o gráfico tem. Depois, aperte "Revelar" e anote se você acertou. Em seguida, escolha 30 pares e aperte "Me teste" mais dez vezes, respondendo do mesmo jeito. Com qual das duas quantidades de pares você acertou mais vezes?</li>
+  <li>Aperte o botão "Parte 2 — O que sobra quando se desconta uma terceira variável", que fica logo abaixo do texto de abertura da página. Na parte 2, a página separa as 800 pessoas em três grupos de habilidade. Na etapa 4, a página traça uma reta com todas as pessoas juntas, sem separar os grupos. A inclinação dessa reta diz quanto o salário sobe, em média, a cada ano a mais de escolaridade. Essa inclinação fica perto da soma de duas parcelas. A primeira parcela é o quanto um ano a mais de escolaridade aumenta o salário, de verdade. A segunda parcela é o quanto a habilidade aumenta o salário, multiplicado pelo quanto a habilidade anda junto com a escolaridade. Calcule essa soma para o mundo em que a escolaridade aumenta o salário em 1,00, a habilidade aumenta o salário em 2,00 e a habilidade anda junto com a escolaridade em 0,50. Depois, escolha esse mundo e a etapa 4 na página, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê" e com o cartão "INCLINAÇÃO IGNORANDO OS GRUPOS".</li>
+  <li>Na parte 2 da página, escolha um mundo em que a escolaridade não aumenta o salário. Em "Quanto um ano a mais de escolaridade aumenta o salário, de verdade", aperte "nada (0)". Em "Quanto a habilidade aumenta o salário", aperte 1,00. Em "Quanto a habilidade anda junto com a escolaridade", aperte 0,50. Antes de apertar Rodar, responda se, nesse mundo, as pessoas com mais escolaridade ganham, em média, mais do que as pessoas com menos escolaridade. Depois, escolha a etapa 4, aperte Rodar e anote o número do cartão "INCLINAÇÃO IGNORANDO OS GRUPOS". Por fim, escolha a etapa 5, aperte Rodar e compare o número que você anotou com o número do cartão "INCLINAÇÃO DESCONTADA A HABILIDADE". Qual dos dois números fica perto de 0, que é o efeito da escolaridade que você escolheu? De onde vem o outro número?</li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -303,9 +318,9 @@ $("p1rodar").addEventListener("click", () => p1Rodar(false));
 $("p1teste").addEventListener("click", () => p1Rodar(true));
 
 // ---------- PARTE 2 ----------
-const p2b1 = grupo("p2b1s", [0, 0.5, 1], 0.5, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Atualiza(); p2Desatualiza(); }, "texto");
-const p2b2 = grupo("p2b2s", [0, 1, 2], 1, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Atualiza(); p2Desatualiza(); }, "texto");
-const p2dl = grupo("p2dls", [0, 0.5, 1], 0.5, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Atualiza(); p2Desatualiza(); }, "texto");
+const p2b1 = grupo("p2b1s", [0, 0.5, 1], 0.5, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Revelado = false; p2Atualiza(); p2Desatualiza(); }, "texto");
+const p2b2 = grupo("p2b2s", [0, 1, 2], 1, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Revelado = false; p2Atualiza(); p2Desatualiza(); }, "texto");
+const p2dl = grupo("p2dls", [0, 0.5, 1], 0.5, v => v === 0 ? "nada (0)" : fmt(v), () => { p2Revelado = false; p2Atualiza(); p2Desatualiza(); }, "texto");
 const ETAPAS = [
   "1. Só o grupo de habilidade baixa, com a reta dele",
   "2. Entra o grupo de habilidade média, com a reta dele",
@@ -313,13 +328,15 @@ const ETAPAS = [
   "4. A reta que ignora os grupos",
   "5. A conta formal: a correlação parcial",
 ];
-const p2etapa = grupo("p2etapas", [1, 2, 3, 4, 5], 1, v => ETAPAS[v - 1], () => { p2Atualiza(); p2Desatualiza(); }, "texto");
+const p2etapa = grupo("p2etapas", [1, 2, 3, 4, 5], 1, v => ETAPAS[v - 1], () => { p2Revelado = false; p2Atualiza(); p2Desatualiza(); }, "texto");
 let p2Rodou = false;
 function p2Desatualiza() {
   if (!p2Rodou) return;
   $("p2resultado").classList.add("desatualizado");
   $("p2aviso").textContent = "Você mudou um parâmetro. Aperte Rodar para ver o resultado novo.";
 }
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let p2Revelado = false;
 function p2Atualiza() {
   const b1 = p2b1.get(), b2 = p2b2.get(), dl = p2dl.get(), e = p2etapa.get();
   const vies = b2 * dl;
@@ -332,8 +349,9 @@ function p2Atualiza() {
   const formal = e === 5;
   $("p2lbl_a").textContent = formal ? "INCLINAÇÃO DESCONTADA A HABILIDADE" : "INCLINAÇÃO DENTRO DE CADA GRUPO";
   $("p2lbl_b").textContent = formal ? "EFEITO REAL ESCOLHIDO" : "INCLINAÇÃO IGNORANDO OS GRUPOS";
-  $("p2nota_a").textContent = formal ? `Previsto: ${fmt(b1)}.` : `Previsto: perto de ${fmt(b1)} em cada grupo.`;
-  $("p2nota_b").textContent = formal ? `O valor que você escolheu no mundo.` : (e === 4 ? `Previsto: ${fmt(b1 + vies)}.` : `Aparece na etapa 4.`);
+  $("p2nota_a").textContent = !p2Revelado ? `` : (formal ? `Previsto: ${fmt(b1)}.` : `Previsto: perto de ${fmt(b1)} em cada grupo.`);
+  $("p2nota_b").textContent = formal ? `O valor que você escolheu no mundo.` : (e === 4 ? (p2Revelado ? `Previsto: ${fmt(b1 + vies)}.` : ``) : `Aparece na etapa 4.`);
+  $("p2previsao").hidden = !p2Revelado;
   atualizaCodigo();
 }
 function codigoP2() {
@@ -433,6 +451,7 @@ async function p2Rodar() {
             ? ` Experimente escolher "nada (0)" para o efeito real da escolaridade e refazer as etapas: a reta que ignora os grupos continua subindo.`
             : ``);
       }
+      p2Revelado = true; p2Atualiza();
     }
   } catch (err) { $("p2aviso").textContent = "Erro na execução: " + err.message; }
   finally { if (shelter) await shelter.purge(); $("p2rodar").disabled = false; }

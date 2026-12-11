@@ -85,6 +85,8 @@ e ajusta duas retas pelo método dos mínimos quadrados: uma só com a escolarid
 escolaridade e habilidade juntas. A inclinação de cada reta é o efeito que ela atribui a um ano a
 mais de escolaridade.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Imagine um mundo em que a habilidade aumenta muito o salário, mas as pessoas mais hábeis não estudam nem mais nem menos do que as outras. Nesse mundo, a reta que ignora a habilidade erra o efeito da escolaridade? Escolha 1,00 em "Quanto um ano a mais de escolaridade aumenta o salário, de verdade", escolha 2,00 em "Quanto a habilidade, sozinha, aumenta o salário" e escolha "nada (0)" em "Quanto a habilidade sobe, em média, para cada ano a mais de escolaridade". Depois, aperte Rodar e compare o número do cartão "IGNORANDO A HABILIDADE" com 1,00, que é o efeito verdadeiro da escolaridade nesse mundo.</div>
+
 <h2>1. Escolha o mundo</h2>
 <div class="ctl">Quanto um ano a mais de escolaridade aumenta o salário, de verdade:</div>
 <div class="opcoes" id="b1s"></div>
@@ -92,8 +94,6 @@ mais de escolaridade.</p>
 <div class="opcoes" id="b2s"></div>
 <div class="ctl">Quanto a habilidade sobe, em média, para cada ano a mais de escolaridade (negativo: os mais hábeis estudam menos):</div>
 <div class="opcoes" id="dls"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -110,9 +110,25 @@ mais de escolaridade.</p>
       <div class="big" id="res_certo">—</div>
       <p class="nota" id="nota_certo"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <div id="graficos"></div>
 </div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>WOOLDRIDGE, J. M. <i>Introdução à Econometria: uma abordagem moderna</i>. São Paulo: Cengage Learning. Leia a parte do livro sobre a regressão múltipla. Regressão múltipla é o nome que o livro dá ao ajuste que leva em conta mais de uma variável ao mesmo tempo, como a escolaridade e a habilidade. Nessa parte, o autor trata do viés de variável omitida.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch8-reg-mult-log.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 8.1 do capítulo 8, "Regressão Múltipla e Logística". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, quanto um ano a mais de escolaridade aumenta o salário de verdade, quanto a habilidade aumenta o salário e quanto a habilidade sobe para cada ano a mais de escolaridade, aperte Rodar e compare a sua resposta com o texto "O que a fórmula prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>O viés é o quanto a reta que ignora a habilidade erra, em média, o efeito verdadeiro da escolaridade. Para calcular o viés, multiplique o número que diz quanto a habilidade aumenta o salário pelo número que diz quanto a habilidade sobe para cada ano a mais de escolaridade. A reta que ignora a habilidade encontra, em média, o efeito verdadeiro da escolaridade somado ao viés. Considere um mundo em que um ano a mais de escolaridade aumenta o salário em 1,00, cada ponto a mais de habilidade aumenta o salário em 2,00 e a habilidade sobe 0,50 ponto para cada ano a mais de escolaridade. Calcule o viés. Depois, calcule o efeito da escolaridade que a reta que ignora a habilidade deve encontrar, em média. Na página, escolha 1,00 no primeiro grupo de botões, 2,00 no segundo grupo e 0,50 no terceiro grupo, aperte Rodar e compare as suas respostas com o texto "O que a fórmula prevê".</li>
+  <li>Considere outro mundo, em que um ano a mais de escolaridade aumenta o salário em 0,50, cada ponto a mais de habilidade aumenta o salário em 2,00 e as pessoas mais hábeis estudam menos. Nesse mundo, o número de "Quanto a habilidade sobe, em média, para cada ano a mais de escolaridade" é negativo. Use −0,50 na conta. Calcule o viés. Depois, calcule o efeito da escolaridade que a reta que ignora a habilidade deve encontrar, em média. Segundo essa reta, um ano a mais de escolaridade aumenta ou diminui o salário? Na página, escolha 0,50 no primeiro grupo de botões, 2,00 no segundo grupo e "-0,50" no terceiro grupo, aperte Rodar e compare as suas respostas com o texto "O que a fórmula prevê".</li>
+  <li>Escolha 1,00 no primeiro grupo de botões, 2,00 no segundo grupo e 0,50 no terceiro grupo, e aperte Rodar cinco vezes. Cada vez que você aperta Rodar, a página sorteia outras 1.000 pessoas. Anote, a cada vez, o número do cartão "IGNORANDO A HABILIDADE". Os cinco números são iguais? Algum deles fica perto de 1,00, que é o efeito verdadeiro? Explique por que sortear outras pessoas não conserta o erro da reta que ignora a habilidade.</li>
+  <li>Uma pesquisa ignorou a habilidade e encontrou que um ano a mais de escolaridade aumenta o salário em 1,20. Suponha que cada ponto a mais de habilidade aumenta o salário em 1,50 e que a habilidade sobe 0,40 ponto para cada ano a mais de escolaridade. Calcule o viés e o efeito verdadeiro da escolaridade. Este exercício não usa a página, porque a página não tem botões para esses valores. Confira a sua conta na resposta abaixo.
+  <details><summary>Ver a resposta do exercício 4</summary><p>O viés é 1,50 × 0,40 = 0,60. A reta que ignora a habilidade encontra, em média, o efeito verdadeiro somado ao viés. Por isso, o efeito verdadeiro é 1,20 − 0,60 = 0,60. Metade do efeito que a pesquisa encontrou vem da habilidade.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -153,6 +169,8 @@ const $ = id => document.getElementById(id);
 const fmt = x => (x === null || Number.isNaN(x)) ? "—" : x.toFixed(2).replace(".", ",");
 let seed = Math.floor(Math.random() * 100000);
 let rodou = false;
+// a previsão da fórmula só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 
 function grupo(id, valores, inicial, rotulo, aoMudar) {
   let atual = inicial;
@@ -167,9 +185,9 @@ function grupo(id, valores, inicial, rotulo, aoMudar) {
   return { get: () => atual };
 }
 const rot = v => v === 0 ? "nada (0)" : fmt(v);
-const b1 = grupo("b1s", [0, 0.5, 1], 0.5, rot, () => { atualizaPainel(); marcaDesatualizado(); });
-const b2 = grupo("b2s", [-1, 0, 1, 2], 1, rot, () => { atualizaPainel(); marcaDesatualizado(); });
-const dl = grupo("dls", [-0.5, 0, 0.5, 1], 0.5, rot, () => { atualizaPainel(); marcaDesatualizado(); });
+const b1 = grupo("b1s", [0, 0.5, 1], 0.5, rot, () => { revelado = false; atualizaPainel(); marcaDesatualizado(); });
+const b2 = grupo("b2s", [-1, 0, 1, 2], 1, rot, () => { revelado = false; atualizaPainel(); marcaDesatualizado(); });
+const dl = grupo("dls", [-0.5, 0, 0.5, 1], 0.5, rot, () => { revelado = false; atualizaPainel(); marcaDesatualizado(); });
 
 function codigoR() {
   return `set.seed(${seed})
@@ -206,8 +224,9 @@ function atualizaPainel() {
     (vies === 0 ? `Então não há viés: a reta que ignora a habilidade deve acertar, encontrando cerca de <b>${fmt(vb1)}</b>, o efeito verdadeiro.`
                : `Então ${frase}: cerca de <b>${fmt(esperado)}</b> no lugar de ${fmt(vb1)}.`) +
     (vb1 === 0 && vies !== 0 ? ` Repare: a escolaridade não faz nada neste mundo, e mesmo assim a reta que ignora a habilidade "encontra" um efeito.` : ``);
-  $("nota_errado").textContent = `A inclinação da reta só com a escolaridade. Previsto: ${fmt(esperado)}.`;
-  $("nota_certo").textContent = `A inclinação da reta com escolaridade e habilidade. Previsto: ${fmt(vb1)}, o efeito verdadeiro.`;
+  $("nota_errado").textContent = `A inclinação da reta só com a escolaridade.` + (revelado ? ` Previsto: ${fmt(esperado)}.` : ``);
+  $("nota_certo").textContent = `A inclinação da reta com escolaridade e habilidade.` + (revelado ? ` Previsto: ${fmt(vb1)}, o efeito verdadeiro.` : ``);
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function marcaDesatualizado() {
@@ -263,6 +282,7 @@ async function rodar() {
         (vb2 * dl.get() === 0
           ? `<b>No gráfico:</b> a reta vermelha, que ignora a habilidade, fica junto da azul, que é o efeito verdadeiro, e a verde também.`
           : `<b>No gráfico:</b> a reta vermelha, que ignora a habilidade, se afasta da azul, que é o efeito verdadeiro; a verde, que leva a habilidade em conta, fica junto da azul.`);
+      revelado = true; atualizaPainel();
     }
     for (const img of captura.images) {
       const cv = document.createElement("canvas");

@@ -89,6 +89,8 @@
   método conserta. Depois quebra a condição e vê o método errar também.</p>
 </div>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> No mundo simulado do método 2 da lista abaixo, que se chama Variáveis de controle, um ano a mais de escolaridade aumenta o salário em 0,5. Quem compara os salários de pessoas com escolaridades diferentes e ignora a habilidade erra esse efeito, porque as pessoas com mais habilidade estudam mais e também ganham mais por causa da habilidade. Os dados não trazem a habilidade de ninguém, mas trazem a nota que cada pessoa tirou num teste de habilidade, e esse teste mede a habilidade com erro. Você acha que quem compara só pessoas que tiraram a mesma nota nesse teste acerta o efeito, erra menos do que quem ignora a habilidade ou erra tanto quanto quem ignora a habilidade? Escolha o método 2. Depois, em "Quão embaçado é o teste de habilidade (erro de medida)", escolha 2,00 e aperte Rodar. O cartão "COMPARANDO PESSOAS DE MESMA NOTA" mostra o efeito de um ano a mais de escolaridade que essa comparação encontra. Compare esse número com o número do cartão "IGNORANDO A HABILIDADE" e com 0,5, que é o efeito verdadeiro.</div>
+
 <h2 id="h_metodo">1. Escolha o método</h2>
 <div class="partes" id="partes"></div>
 
@@ -96,8 +98,6 @@
 
 <h2 id="h_mundo">2. Escolha o mundo</h2>
 <div id="controles"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -114,11 +114,28 @@
       <div class="big" id="res_b">—</div>
       <p class="nota" id="nota_b"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <div id="graficos"></div>
 </div>
 
 <details class="eq" id="detalhes"><summary>Para quem já viu as equações</summary><div id="detalhes_corpo"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>WOOLDRIDGE, J. M. <i>Introdução à Econometria: uma abordagem moderna</i>. São Paulo: Cengage Learning. Leia a parte do livro sobre causalidade e a noção de ceteris paribus, expressão em latim que quer dizer "com tudo o mais igual". Leia também a parte sobre variáveis proxy, que é o nome que o livro dá a variáveis como a nota do teste do método 2 desta página.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch1-intro.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, as seções 1.4 e 1.5 do capítulo 1, "Introdução aos Bancos de Dados". Na seção 1.4, a parte 1.4.1, "Estudos observacionais", trata dos estudos em que o pesquisador só observa os dados e não decide quem recebe o tratamento. A seção 1.5, "Experimentos", trata dos estudos em que o pesquisador decide, por sorteio, quem recebe o tratamento. O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o método e os valores da parte "2. Escolha o mundo", aperte Rodar e compare a sua resposta com o número do cartão que o exercício indica. Os números dos cartões aparecem depois que você aperta Rodar.</p>
+<ol>
+  <li>No método 3, Regressão descontínua, as pessoas fazem uma prova, e quem tira 60 ou mais ganha uma bolsa. Cada ponto a mais na nota da prova aumenta o salário em 0,1, e a bolsa também aumenta o salário de quem a recebe. As notas se espalham por igual entre 0 e 100. Por isso, a nota média dos bolsistas é 80 e a nota média dos não bolsistas é 30. Suponha que a bolsa aumenta o salário em 3. Calcule a diferença entre o salário médio de todos os bolsistas e o salário médio de todos os não bolsistas. Depois, escolha o método 3 e deixe 3,00 em "Quanto a bolsa aumenta o salário, de verdade". Aperte Rodar e compare a sua resposta com o número do cartão "TODOS OS BOLSISTAS MENOS TODOS OS NÃO BOLSISTAS".</li>
+  <li>Escolha o método 1, Sorteio, e deixe 2,00 em "Quanto o treinamento aumenta o salário, de verdade". Aperte Rodar cinco vezes e anote, a cada vez, o número do cartão "SORTEIO: QUEM FEZ MENOS QUEM NÃO FEZ". O efeito verdadeiro é 2,00 nas cinco vezes. Por que o número do cartão não é exatamente 2,00 nas cinco vezes?
+  <details><summary>Ver a resposta do exercício 2</summary><p>A cada vez que você aperta Rodar, a página sorteia 600 pessoas novas e sorteia de novo quem faz o treinamento. Por acaso, um dos dois grupos fica com pessoas que ganhariam um pouco mais do que as pessoas do outro grupo mesmo sem o treinamento. Por isso, o número do cartão sai um pouco acima ou um pouco abaixo de 2,00.</p></details></li>
+  <li>Escolha o método 1, Sorteio. Em "Quanto o treinamento aumenta o salário, de verdade", escolha "nada (0)". Em "Quanto os mais hábeis se inscrevem mais, na inscrição voluntária", escolha 3,00. Neste mundo, o treinamento não aumenta o salário de ninguém. Antes de apertar Rodar, responda: na inscrição voluntária, a diferença de salário entre quem fez o treinamento e quem não fez vai ficar abaixo de 1, entre 1 e 3 ou acima de 3? Aperte Rodar e veja o número do cartão "INSCRIÇÃO VOLUNTÁRIA: QUEM FEZ MENOS QUEM NÃO FEZ". Depois, leia, no texto "Previsto e observado", que aparece embaixo dos dois cartões, a frase sobre a habilidade média de quem fez o treinamento. Como essa frase explica o número do cartão, se o treinamento não aumenta o salário de ninguém?</li>
+  <li>Uma empresa ofereceu um curso aos funcionários, e a inscrição era voluntária. Depois do curso, quem fez o curso ganhava em média 4.200 reais, e quem não fez ganhava em média 3.400 reais. No ano seguinte, a empresa ofereceu o mesmo curso a outro grupo de funcionários e sorteou, dentro desse grupo, quem faria o curso. Depois desse segundo curso, os sorteados ganhavam em média 3.900 reais, e os não sorteados do mesmo grupo ganhavam em média 3.600 reais. Qual das duas comparações mede o efeito do curso sobre o salário, e quanto vale esse efeito? Que parte da diferença encontrada na inscrição voluntária não é efeito do curso? Este exercício não usa a página. Confira a sua resposta abaixo.
+  <details><summary>Ver a resposta do exercício 4</summary><p>A comparação do sorteio mede o efeito do curso, porque o sorteio não escolhe as pessoas por nenhuma característica delas, e por isso os sorteados e os não sorteados são parecidos em tudo antes do curso. O efeito é 3.900 − 3.600 = 300 reais. Na inscrição voluntária, a diferença é 4.200 − 3.400 = 800 reais. Desses 800 reais, 300 são efeito do curso. Os outros 800 − 300 = 500 reais vêm das diferenças que já existiam entre quem se inscreveu e quem não se inscreveu.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -295,9 +312,11 @@ let parte = PARTES[0];
 let valores = {};
 let seed = Math.floor(Math.random() * 100000);
 let rodou = false;
+// a previsão só aparece depois que o aluno aperta Rodar; mudar um parâmetro ou o método esconde a previsão de novo
+let revelado = false;
 
 function montaParte(p) {
-  parte = p; valores = {}; rodou = false;
+  parte = p; valores = {}; rodou = false; revelado = false;
   document.querySelectorAll("#partes button").forEach(b => b.classList.toggle("ativa", b.dataset.id === p.id));
   $("mundo").textContent = p.mundo;
   const c = $("controles"); c.innerHTML = "";
@@ -311,7 +330,7 @@ function montaParte(p) {
       b.addEventListener("click", () => {
         valores[ctl.id] = v;
         g.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x.dataset.v === String(v)));
-        atualizaPainel(); marcaDesatualizado();
+        revelado = false; atualizaPainel(); marcaDesatualizado();
       });
       g.appendChild(b);
     });
@@ -324,9 +343,10 @@ function montaParte(p) {
 }
 function atualizaPainel() {
   $("previsao").innerHTML = parte.previsao(valores);
+  $("previsao").hidden = !revelado;
   const c = parte.cards(valores);
-  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = c.a[1];
-  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = c.b[1];
+  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = revelado ? c.a[1] : "";
+  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = revelado ? c.b[1] : "";
   $("codigoview").textContent = parte.codigo(valores, seed);
 }
 function marcaDesatualizado() {
@@ -374,6 +394,7 @@ async function rodar() {
       $("res_a").textContent = fmt(r[0]);
       $("res_b").textContent = fmt(parte.id === "did" ? r[2] : r[1]);
       $("verifica").innerHTML = parte.verifica(r, valores);
+      revelado = true; atualizaPainel();
     }
     for (const img of captura.images) {
       const cv = document.createElement("canvas");

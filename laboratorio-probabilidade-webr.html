@@ -97,6 +97,8 @@ condicional: a chance de uma coisa quando já se sabe outra. Ela é diferente da
 positivo <b>sabendo que a pessoa está doente</b>, que aqui é 90 em 100. Os dois números costumam ser
 confundidos. A página mostra os dois lado a lado.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> O exame do começo da página detecta 90 de cada 100 doentes. Suponha que um exame melhor detecte 99 de cada 100 doentes e continue dando positivo, por engano, em 5 de cada 100 pessoas que não têm a doença. Com o exame melhor, a chance de quem deu positivo estar doente fica muito maior? A página já traz escolhidos os parâmetros do exame do começo da página. Aperte Rodar sem mudar esses parâmetros. O texto "O que a teoria prevê", que aparece logo abaixo dos cartões, termina dizendo qual é a porcentagem de doentes entre as pessoas cujo exame deu positivo. Anote essa porcentagem. Depois, escolha 99 em "De cada 100 pessoas doentes, quantas o exame detecta (dá positivo)", aperte Rodar de novo e compare a porcentagem nova do mesmo texto com a porcentagem que você anotou.</div>
+
 <h2>1. Escolha a doença e o exame</h2>
 <div class="ctl">Quantas pessoas têm a doença:</div>
 <div class="opcoes" id="g_prev"></div>
@@ -104,8 +106,6 @@ confundidos. A página mostra os dois lado a lado.</p>
 <div class="opcoes" id="g_sens"></div>
 <div class="ctl">De cada 100 pessoas que não têm a doença, quantas o exame marca positivo por engano:</div>
 <div class="opcoes" id="g_fp"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <h2>2. Sorteie 10 mil pessoas e aplique o exame</h2>
 <p class="nota">O R (o programa de estatística que faz os sorteios) sorteia 10 mil pessoas, decide ao acaso
@@ -125,6 +125,7 @@ quem tem a doença, com a chance que você escolheu, e aplica o exame a cada uma
       <div class="big" id="res_sens">—</div>
       <p class="nota" id="nota_sens"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim1" class="anim escondido"></canvas>
   <div class="legenda escondido" id="legenda">
@@ -136,6 +137,21 @@ quem tem a doença, com a chance que você escolheu, e aplica o exame a cada uma
   <canvas id="anim2" class="anim escondido"></canvas>
   <div id="tabela"></div>
 </div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia a parte do livro sobre probabilidade condicional e independência e a parte sobre o Teorema de Bayes. O Teorema de Bayes é o nome da conta que esta página faz.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch2-prob.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 2.2 do capítulo 2, "Probabilidade". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, quantas pessoas têm a doença, quantos doentes o exame detecta e quantas pessoas sem a doença o exame marca positivo por engano, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Uma doença atinge 1 em cada 100 pessoas. O exame detecta 90 de cada 100 doentes e marca positivo por engano 5 de cada 100 pessoas que não têm a doença. Em 10.000 pessoas, calcule quantas têm a doença, quantas dessas pessoas doentes dão positivo e quantas pessoas sem a doença dão positivo. Depois, calcule que porcentagem das pessoas que deram positivo está doente. Na página, escolha 1 em 100 em "Quantas pessoas têm a doença", 90 doentes detectados em cada 100 e 5 positivos por engano em cada 100 pessoas que não têm a doença. Aperte Rodar e compare as suas respostas com o texto "O que a teoria prevê".</li>
+  <li>Escolha 1 em 1.000 em "Quantas pessoas têm a doença", 90 doentes detectados em cada 100 e 1 positivo por engano em cada 100 pessoas que não têm a doença. Calcule que porcentagem das pessoas que deram positivo está doente. Depois, aperte Rodar, compare a sua resposta com o texto "O que a teoria prevê" e anote a porcentagem que esse texto mostra. Em seguida, escolha de novo 5 positivos por engano, aperte Rodar e anote a porcentagem do mesmo texto. Por fim, escolha 99 doentes detectados, aperte Rodar e anote a porcentagem do mesmo texto. Compare as três porcentagens. A chance de quem deu positivo estar doente aumenta mais quando o exame passa a detectar mais doentes ou quando o exame passa a marcar positivo por engano menos pessoas?</li>
+  <li>Escolha 1 em 1.000 em "Quantas pessoas têm a doença", 90 doentes detectados em cada 100 e 5 positivos por engano em cada 100 pessoas que não têm a doença. Aperte Rodar e espere a animação terminar. Anote o número do cartão "DE QUEM ESTÁ DOENTE, QUANTOS DERAM POSITIVO?". Anote também o número da coluna "Total" na linha "Tem a doença" da tabela "A contagem das 10.000 pessoas sorteadas", que fica abaixo dos gráficos. Repita isso mais quatro vezes. A teoria prevê 90% para o número do cartão. Explique por que esse número fica longe de 90% em vários dos cinco sorteios.</li>
+  <li>Uma doença atinge 1 em cada 50 pessoas. O exame detecta 95 de cada 100 doentes e marca positivo por engano 2 de cada 100 pessoas que não têm a doença. Calcule a chance de quem deu positivo estar doente. Faça a conta para 10.000 pessoas. A página não tem botões para esses números. Confira a sua conta na resposta abaixo.
+  <details><summary>Ver a resposta do exercício 4</summary><p>De 10.000 pessoas, 200 têm a doença e 9.800 não têm. O exame detecta 95% dos 200 doentes, que são 190 pessoas. O exame marca positivo por engano 2% das 9.800 pessoas que não têm a doença, que são 196 pessoas. Dão positivo, então, 190 + 196 = 386 pessoas, e 190 delas estão doentes. A chance de quem deu positivo estar doente é 190 ÷ 386 = 49,2%. Cerca de metade das pessoas que dão positivo não tem a doença.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (o código muda quando você muda os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -212,6 +228,7 @@ function grupo(id, valores, atual, rotulo, aoMudar) {
     b.classList.toggle("ativo", v === atual);
     b.addEventListener("click", () => {
       aoMudar(v);
+      revelado = false;
       g.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x.dataset.v === String(v)));
       atualizaPainel(); marcaDesatualizado();
     });
@@ -230,6 +247,8 @@ CHUTES.forEach(([id, texto]) => {
   $("chute").appendChild(b);
 });
 
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   const e = esperado();
   const D = Math.round(e.D), S = N - D, TP = Math.round(e.TP), FPn = Math.round(e.FPn), pos = TP + FPn;
@@ -238,8 +257,9 @@ function atualizaPainel() {
     `cerca de <b>${fmtInt(FPn)}</b> das ${fmtInt(S)} pessoas que não têm a doença. Dão positivo, então, cerca de <b>${fmtInt(pos)}</b> pessoas, ` +
     `e ${e.ppv < 0.5 ? "só " : ""}<b>${fmtInt(TP)}</b> delas estão doentes, ou seja, <b>${pct(e.ppv)}</b> das que deram positivo. Em resumo: de quem está doente, ` +
     `${sens}% dão positivo; de quem dá positivo, ${pct(e.ppv)} estão doentes.`;
-  $("nota_ppv").textContent = `A teoria prevê ${pct(e.ppv)}.`;
-  $("nota_sens").textContent = `A teoria prevê ${sens}%.`;
+  $("nota_ppv").textContent = revelado ? `A teoria prevê ${pct(e.ppv)}.` : ``;
+  $("nota_sens").textContent = revelado ? `A teoria prevê ${sens}%.` : ``;
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
 }
 function marcaDesatualizado() {
@@ -335,6 +355,7 @@ function escreveResultado() {
     <p class="nota">Leia a coluna «Exame positivo» de cima para baixo: de ${fmtInt(nPos)} positivos, ${fmtInt(nTP)} têm a doença. ` +
     `Leia a linha «Tem a doença» da esquerda para a direita: de ${fmtInt(nD)} doentes, ${fmtInt(nTP)} deram positivo. A coluna e a linha ` +
     `respondem a duas perguntas diferentes, com respostas diferentes.</p>`;
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação em três tempos: as pessoas aparecem, o exame passa, só os positivos ficam ----------
@@ -356,8 +377,8 @@ function avanca(st, k1, k2, k3) {
   $("res_ppv").textContent = st.cPos ? pct(st.cTP / st.cPos) : "—";
   $("res_sens").textContent = st.cD ? pct(st.cTP / st.cD) : "—";
   if (st.k2 >= N) {
-    $("nota_ppv").textContent = `${fmtInt(res.nTP)} das ${fmtInt(res.nPos)} pessoas que deram positivo estão doentes. A teoria previa ${pct(esperado().ppv)}.`;
-    $("nota_sens").textContent = `${fmtInt(res.nTP)} das ${fmtInt(res.nD)} pessoas doentes deram positivo. A teoria previa ${sens}%.`;
+    $("nota_ppv").textContent = `${fmtInt(res.nTP)} das ${fmtInt(res.nPos)} pessoas que deram positivo estão doentes.` + (revelado ? ` A teoria previa ${pct(esperado().ppv)}.` : ``);
+    $("nota_sens").textContent = `${fmtInt(res.nTP)} das ${fmtInt(res.nD)} pessoas doentes deram positivo.` + (revelado ? ` A teoria previa ${sens}%.` : ``);
   }
 }
 function preparaCanvas(cv, H) {

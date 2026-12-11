@@ -91,6 +91,8 @@
   método conserta. Depois quebra a condição e vê o método errar também.</p>
 </div>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> No método 1 da lista abaixo, que se chama Painel com efeitos fixos, uma hora a mais de tutoria aumenta a nota da escola em 0,5. As escolas com gestão melhor fazem mais tutoria e também tiram notas maiores por outros motivos. Se você comparar escolas diferentes, todas juntas, o efeito de uma hora a mais de tutoria vai parecer perto de 0,5, cerca de duas vezes maior do que 0,5 ou cerca de quatro vezes maior do que 0,5? Deixe escolhido o método 1 e deixe os dois parâmetros como a página mostra quando abre, isto é, 2,00 em "Força do fator fixo da escola" e "nada (0)" no outro parâmetro. Aperte Rodar. O cartão "ENTRE ESCOLAS, TODAS JUNTAS" mostra o efeito que essa comparação encontra. Compare com 0,5 esse número e o número do cartão "DENTRO DE CADA ESCOLA, ANO 2 MENOS ANO 1".</div>
+
 <h2 id="h_metodo">1. Escolha o método</h2>
 <div class="partes" id="partes"></div>
 
@@ -98,8 +100,6 @@
 
 <h2 id="h_mundo">2. Escolha o mundo</h2>
 <div id="controles"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -116,11 +116,27 @@
       <div class="big" id="res_b">—</div>
       <p class="nota" id="nota_b"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <div id="graficos"></div>
 </div>
 
 <details class="eq" id="detalhes"><summary>Para quem já viu as equações</summary><div id="detalhes_corpo"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>WOOLDRIDGE, J. M. <i>Introdução à Econometria: uma abordagem moderna</i>. São Paulo: Cengage Learning. Leia a parte do livro sobre dados em painel com dois períodos e a parte sobre efeitos fixos. Leia também a parte sobre diferenças em diferenças.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o método e os valores da parte "2. Escolha o mundo", aperte Rodar e compare a sua resposta com o texto "O que esperar", que aparece embaixo dos dois cartões depois que você aperta Rodar.</p>
+<ol>
+  <li>No método 2, Diferenças em diferenças, há duas redes de escolas. A rede A sofre uma greve, e a rede B não sofre. Antes da greve, a nota média da rede A é 28 e a nota média da rede B é 20. Quando você escolhe o método 2, a página mostra -4,00 em "Quanto a greve muda a nota, de verdade" e 3,00 em "Quanto as duas redes sobem no período, por motivos gerais". Esses valores querem dizer que a greve derruba a nota da rede A em 4 pontos e que a nota das duas redes sobe 3 pontos por motivos gerais. Calcule a nota média de cada rede depois da greve. Depois, calcule três números. O primeiro é a nota da rede A depois da greve menos a nota da rede B depois da greve. O segundo é a nota da rede A depois da greve menos a nota da rede A antes da greve. O terceiro é a dupla diferença, isto é, a variação da nota da rede A menos a variação da nota da rede B. Escolha o método 2, aperte Rodar e compare os seus três números com o texto "O que esperar". Qual dos três números é igual ao efeito verdadeiro da greve?</li>
+  <li>Repita as contas do exercício 1 depois de fazer uma mudança. Com o método 2 escolhido, em "Quebra da condição: a rede A tinha uma tendência própria, além da geral", escolha 2,00. Agora, mesmo que não houvesse greve, a nota da rede A subiria 2 pontos a mais do que a nota da rede B. A dupla diferença ainda é igual ao efeito verdadeiro da greve, que é uma queda de 4 pontos? Aperte Rodar e compare os seus três números com o texto "O que esperar".</li>
+  <li>Escolha o método 1, Painel com efeitos fixos. Em "Força do fator fixo da escola", escolha "nada (0)". Em "Quebra da condição: um choque do ano (um gestor novo, por exemplo) aumenta a tutoria e a nota ao mesmo tempo", escolha 2,00. Antes de apertar Rodar, responda: qual dos dois cartões vai mostrar o número mais perto de 0,5, que é o efeito verdadeiro? Aperte Rodar e confira. Depois, tente explicar o resultado e compare a sua explicação com a resposta abaixo.
+  <details><summary>Ver a resposta do exercício 3</summary><p>O cartão "ENTRE ESCOLAS, TODAS JUNTAS" mostra um número perto de 0,76, e o cartão "DENTRO DE CADA ESCOLA, ANO 2 MENOS ANO 1" mostra um número perto de 1,78. A comparação entre escolas fica mais perto de 0,5. O texto "O que esperar" diz "perto de 0,50" para essa comparação. O número fica um pouco acima de 0,5 porque o choque do ano também atrapalha a comparação entre escolas, mas atrapalha pouco. Neste mundo, o fator fixo da escola não aumenta a nota, e por isso não há nada fixo que atrapalhe a comparação entre escolas. A comparação de cada escola com ela mesma usa só o que mudou de um ano para o outro dentro de cada escola. De um ano para o outro, as horas de tutoria de uma escola mudam principalmente por causa do choque do ano, que também aumenta a nota, e por isso essa comparação erra muito. Já as horas de tutoria de escolas diferentes diferem principalmente por outros motivos, e por isso a comparação entre escolas erra pouco.</p></details></li>
+  <li>Uma prefeitura levou um programa de reforço escolar a uma parte das escolas da cidade. Nas escolas que receberam o programa, a nota média era 50 antes do programa e passou a 58 depois dele. Nas escolas que não receberam o programa, a nota média era 60 antes e passou a 65 depois. Calcule a dupla diferença. Depois, use só as notas de depois do programa e calcule a nota das escolas que receberam o programa menos a nota das escolas que não receberam. Que conclusão errada essa segunda conta sugere? Este exercício não usa a página. Confira a sua resposta abaixo.
+  <details><summary>Ver a resposta do exercício 4</summary><p>Nas escolas que receberam o programa, a nota subiu 58 − 50 = 8 pontos. Nas escolas que não receberam o programa, a nota subiu 65 − 60 = 5 pontos. A dupla diferença é 8 − 5 = 3 pontos. Esse número só mede o efeito do programa se for verdade que, sem o programa, as notas dos dois grupos de escolas teriam subido o mesmo tanto. Depois do programa, a diferença entre os dois grupos é 58 − 65 = −7 pontos. Essa segunda conta sugere que o programa derrubou a nota. A conclusão é errada, porque as escolas que receberam o programa já tinham nota 10 pontos menor antes dele.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -254,9 +270,11 @@ let parte = PARTES[0];
 let valores = {};
 let seed = Math.floor(Math.random() * 100000);
 let rodou = false;
+// a previsão só aparece depois que o aluno aperta Rodar; mudar um parâmetro ou o método esconde a previsão de novo
+let revelado = false;
 
 function montaParte(p) {
-  parte = p; valores = {}; rodou = false;
+  parte = p; valores = {}; rodou = false; revelado = false;
   document.querySelectorAll("#partes button").forEach(b => b.classList.toggle("ativa", b.dataset.id === p.id));
   $("mundo").textContent = p.mundo;
   const c = $("controles"); c.innerHTML = "";
@@ -270,7 +288,7 @@ function montaParte(p) {
       b.addEventListener("click", () => {
         valores[ctl.id] = v;
         g.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x.dataset.v === String(v)));
-        atualizaPainel(); marcaDesatualizado();
+        revelado = false; atualizaPainel(); marcaDesatualizado();
       });
       g.appendChild(b);
     });
@@ -283,9 +301,10 @@ function montaParte(p) {
 }
 function atualizaPainel() {
   $("previsao").innerHTML = parte.previsao(valores);
+  $("previsao").hidden = !revelado;
   const c = parte.cards(valores);
-  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = c.a[1];
-  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = c.b[1];
+  $("lbl_a").textContent = c.a[0]; $("nota_a").textContent = revelado ? c.a[1] : "";
+  $("lbl_b").textContent = c.b[0]; $("nota_b").textContent = revelado ? c.b[1] : "";
   $("codigoview").textContent = parte.codigo(valores, seed);
 }
 function marcaDesatualizado() {
@@ -333,6 +352,7 @@ async function rodar() {
       $("res_a").textContent = fmt(r[0]);
       $("res_b").textContent = fmt(parte.id === "did" ? r[2] : r[1]);
       $("verifica").innerHTML = parte.verifica(r, valores);
+      revelado = true; atualizaPainel();
     }
     for (const img of captura.images) {
       const cv = document.createElement("canvas");

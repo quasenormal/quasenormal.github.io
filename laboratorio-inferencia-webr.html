@@ -33,6 +33,8 @@
 <p class="nota">Em cada pesquisa, <b>n</b> alunos informam quantas horas estudam por semana (entre 0 e 15)
 e a nota que tiraram. A nota de cada aluno é a soma de duas partes: a verdade (os pontos que as horas valem de fato) e um resto, que reúne tudo o mais de que a nota depende. A pesquisa ajusta a reta de mínimos quadrados e devolve a inclinação.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Cada pesquisa encontra uma inclinação diferente, porque entrevista alunos diferentes. As inclinações das 500 pesquisas se espalham mais quando uma hora de estudo vale 2 pontos do que quando ela não vale nada? No item 1 da página, escolha o efeito verdadeiro 0. No item 2, escolha 100 alunos. No item 3, escolha 10 para o tamanho do resto. Depois, aperte Rodar. Quando as 500 pesquisas terminarem, anote o número do cartão "QUANTO AS INCLINAÇÕES SE ESPALHAM". Em seguida, mude só o item 1 para o efeito verdadeiro 2 e aperte Rodar de novo. Compare o número que você anotou com o número que o mesmo cartão mostra agora.</div>
+
 <h2>1. Escolha a verdade: quantos pontos vale uma hora de estudo?</h2>
 <div class="ctl">Esse número é o efeito verdadeiro: quantos pontos a nota sobe, em média, a cada hora de estudo por
 semana. As pesquisas não sabem esse número; você sabe.</div>
@@ -46,8 +48,6 @@ semana. As pesquisas não sabem esse número; você sabe.</div>
 <div class="ctl">Além das horas de estudo, a nota depende de muita coisa que a pesquisa não mede. Aqui
 você escolhe o tamanho desse resto: o desvio-padrão da nota, em pontos, entre alunos com as mesmas horas.</div>
 <div class="opcoes" id="rs"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" class="principal" disabled>carregando o R…</button>
@@ -78,6 +78,7 @@ você escolhe o tamanho desse resto: o desvio-padrão da nota, em pontos, entre 
       <span class="chip" id="chip_sig"></span>
       <p class="nota" id="nota_sig"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div class="verifica" id="verifica"></div>
   <canvas id="anim1"></canvas>
   <canvas id="anim2"></canvas>
@@ -85,6 +86,21 @@ você escolhe o tamanho desse resto: o desvio-padrão da nota, em pontos, entre 
 </div>
 
 <details class="eq"><summary>Para quem quer a fórmula</summary><div id="formula"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>WOOLDRIDGE, J. M. <i>Introdução à Econometria: uma abordagem moderna</i>. São Paulo: Cengage Learning. Leia a parte do livro sobre inferência na regressão. O livro chama a inclinação de coeficiente. Nessa parte, o autor trata do erro-padrão da inclinação, do p-valor, dos intervalos de confiança e do teste t, que é a conta que leva ao p-valor.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch7-reg-simples.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, a seção 7.4 do capítulo 7, "Introdução à Regressão Linear". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o efeito verdadeiro, o número de alunos de cada pesquisa e o tamanho do resto, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Para calcular o erro-padrão da inclinação, de forma aproximada, multiplique a raiz quadrada de n por 4,33 e divida o tamanho do resto pelo resultado. O número 4,33 é o desvio-padrão das horas de estudo dos alunos. Calcule o erro-padrão com n = 100 e o tamanho do resto igual a 4. Depois, suponha que o efeito verdadeiro é 0,5 e calcule os dois valores entre os quais devem cair 95 de cada 100 inclinações. Multiplique o erro-padrão por 1,96. Para achar o primeiro valor, subtraia esse resultado do efeito verdadeiro. Para achar o segundo valor, some esse resultado ao efeito verdadeiro. Escolha na página o efeito verdadeiro 0,5, n = 100 e o tamanho do resto 4, aperte Rodar e compare as suas respostas com o texto "O que a teoria prevê".</li>
+  <li>Suponha que o efeito verdadeiro é 0. Nesse caso, toda pesquisa que diz «há efeito» está errada. Uma pesquisa diz «há efeito» quando o p-valor dela é menor que 0,05. Quando o efeito verdadeiro é 0, o p-valor fica abaixo de 0,05 em 5 de cada 100 pesquisas. Calcule quantas das 500 pesquisas devem dizer «há efeito» quando cada pesquisa entrevista 20 alunos. Depois, calcule esse número para pesquisas que entrevistam 1.000 alunos. Escolha o efeito verdadeiro 0, n = 20 e qualquer um dos dois tamanhos do resto, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê". Depois, escolha n = 1.000, aperte Rodar de novo e compare a sua segunda resposta com o mesmo texto.</li>
+  <li>Uma pesquisa com 100 alunos encontrou a inclinação 0,40, com erro-padrão 0,23. Outra pesquisa, com 1.000 alunos, encontrou a mesma inclinação, 0,40, com erro-padrão 0,07. Calcule o intervalo de confiança de 95% de cada pesquisa. Para calcular o intervalo, multiplique o erro-padrão por 2. O número 2 é um arredondamento de 1,96. O intervalo começa na inclinação menos esse resultado e termina na inclinação mais esse resultado. O p-valor de uma pesquisa é menor que 0,05 quando o intervalo de confiança de 95% dela não contém o zero. Por isso, uma pesquisa diz «há efeito» quando o intervalo dela não contém o zero. Qual das duas pesquisas diz «há efeito»? Este exercício não usa a página, porque a página não mostra essas duas pesquisas. Confira a sua conta na resposta abaixo.
+  <details><summary>Ver a resposta do exercício 3</summary><p>Na pesquisa com 100 alunos, o erro-padrão multiplicado por 2 dá 2 × 0,23 = 0,46. O intervalo vai de 0,40 − 0,46 = −0,06 até 0,40 + 0,46 = 0,86. Esse intervalo contém o zero. Por isso, a pesquisa não diz «há efeito». Na pesquisa com 1.000 alunos, o erro-padrão multiplicado por 2 dá 2 × 0,07 = 0,14. O intervalo vai de 0,40 − 0,14 = 0,26 até 0,40 + 0,14 = 0,54. Esse intervalo não contém o zero. Por isso, a pesquisa diz «há efeito». As duas pesquisas encontraram a mesma inclinação. A segunda pesquisa diz «há efeito» porque o erro-padrão dela é menor.</p></details></li>
+  <li>Vá até a parte 4 da página, "Significativo não é grande", e aperte "Rodar as duas pesquisas" dez vezes. A cada vez, anote se a pesquisa A disse «há efeito» e se a pesquisa B disse «há efeito». Essa informação aparece no fim do texto de cada um dos dois cartões. Em quantas das dez vezes cada pesquisa disse «há efeito»? No mundo da pesquisa B, o efeito verdadeiro é 20 vezes o efeito verdadeiro do mundo da pesquisa A. Leia nos títulos dos dois cartões quantos alunos cada pesquisa entrevistou. Se a pesquisa B disse «há efeito» menos vezes do que a pesquisa A, explique por quê.</li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -213,6 +229,8 @@ B <- pesquisa(n = 5, efeito = 2, ruido = 10)         # poucos alunos, efeito gra
 cat("A", A, "\\n"); cat("B", B, "\\n")`;
 }
 
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   document.querySelectorAll("#efs button").forEach(b => b.classList.toggle("ativo", parseFloat(b.dataset.v) === efeito));
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
@@ -228,19 +246,20 @@ function atualizaPainel() {
       ? `Como o efeito é zero, toda pesquisa que disser «há efeito» (p-valor menor que 0,05) estará errada; isso deve acontecer em cerca de ${Math.round(K * 0.05)} das ${K}.`
       : `Cerca de <b>${pct(pw)}</b> das pesquisas devem dizer «há efeito» (p-valor menor que 0,05): é o poder do teste. As outras ${pct(1 - pw)} deixam passar um efeito que existe.`);
   $("nota_sua").textContent = `O número está em pontos de nota por hora de estudo. O efeito verdadeiro é ${fmtEf(efeito)}.`;
-  $("nota_sd").textContent = `Este número é o desvio-padrão das inclinações das pesquisas feitas até agora. A teoria prevê que ele fique perto do erro-padrão, cerca de ${fmt(se)}.`;
-  $("nota_cob").textContent = `A teoria prevê cerca de 95 de cada 100 pesquisas.`;
+  $("nota_sd").textContent = `Este número é o desvio-padrão das inclinações das pesquisas feitas até agora.` + (revelado ? ` A teoria prevê que ele fique perto do erro-padrão, cerca de ${fmt(se)}.` : ``);
+  $("nota_cob").textContent = revelado ? `A teoria prevê cerca de 95 de cada 100 pesquisas.` : ``;
   $("lbl_sig").textContent = efeito === 0 ? `PESQUISAS QUE DISSERAM «HÁ EFEITO» (TODAS ERRADAS)` : `PESQUISAS QUE DISSERAM «HÁ EFEITO» (TODAS CERTAS)`;
   $("nota_sig").textContent = efeito === 0
-    ? `Uma pesquisa diz «há efeito» quando o seu p-valor é menor que 0,05. A teoria prevê cerca de ${Math.round(K * 0.05)} das ${K}: é o erro que o teste aceita de antemão ao usar o corte de 0,05.`
-    : `Uma pesquisa diz «há efeito» quando o seu p-valor é menor que 0,05. A teoria prevê cerca de ${pct(pw)}: é o poder do teste.`;
+    ? `Uma pesquisa diz «há efeito» quando o seu p-valor é menor que 0,05.` + (revelado ? ` A teoria prevê cerca de ${Math.round(K * 0.05)} das ${K}: é o erro que o teste aceita de antemão ao usar o corte de 0,05.` : ``)
+    : `Uma pesquisa diz «há efeito» quando o seu p-valor é menor que 0,05.` + (revelado ? ` A teoria prevê cerca de ${pct(pw)}: é o poder do teste.` : ``);
   $("formula").innerHTML = `<p>A reta ajustada é <span class="f">nota = a + b × horas</span>, e a inclinação estimada é <span class="f">b</span>.</p>` +
     `<p>O erro-padrão de <span class="f">b</span> é <span class="f">ep(b) = s / √Σ(horasᵢ − média das horas)²</span>, em que <span class="f">s</span> é o ` +
-    `desvio-padrão dos resíduos, isto é, das diferenças entre a nota de cada aluno e a nota que a reta prevê para ele. Com horas espalhadas por igual entre 0 e 15, isso dá cerca de <span class="f">resto / (√n × 4,33)</span>, em que resto é o desvio-padrão escolhido no passo 3; ` +
-    `aqui, ${ruido} / (√${fmtInt(n)} × 4,33) = ${fmt(se)}.</p>` +
+    `desvio-padrão dos resíduos, isto é, das diferenças entre a nota de cada aluno e a nota que a reta prevê para ele. Com horas espalhadas por igual entre 0 e 15, isso dá cerca de <span class="f">resto / (√n × 4,33)</span>, em que resto é o desvio-padrão escolhido no passo 3` +
+    (revelado ? `; aqui, ${ruido} / (√${fmtInt(n)} × 4,33) = ${fmt(se)}` : ``) + `.</p>` +
     `<p>O intervalo de 95% é <span class="f">b ± t × ep(b)</span>, em que o multiplicador t fica perto de 2 (1,96 quando n é grande). A estatística t da pesquisa é ` +
     `<span class="f">t = b / ep(b)</span>. O p-valor é a chance de uma pesquisa encontrar um t tão grande quanto esse, em módulo, se o efeito verdadeiro fosse zero. ` +
-    `O poder do teste, calculado pela aproximação normal, é <span class="f">Φ(efeito / ep − 1,96) + Φ(−efeito / ep − 1,96)</span> = ${pct(pw)}, em que Φ é a probabilidade acumulada da normal padrão.</p>`;
+    `O poder do teste, calculado pela aproximação normal, é <span class="f">Φ(efeito / ep − 1,96) + Φ(−efeito / ep − 1,96)</span>` + (revelado ? ` = ${pct(pw)}` : ``) + `, em que Φ é a probabilidade acumulada da normal padrão.</p>`;
+  $("previsao").hidden = !revelado;
   $("codigoview").textContent = codigoR();
   $("codigoview2").textContent = codigoR2();
 }
@@ -259,6 +278,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica1 = dica2 = null;
   limpaCartoes();
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -356,6 +376,7 @@ function escreveVerifica() {
     ` <b>No gráfico de cima:</b> cada reta azul é o que uma pesquisa encontrou. Juntas, as retas formam um leque, que mostra quanto a inclinação muda ` + `de pesquisa para pesquisa; o erro-padrão mede a abertura desse leque. <b>No gráfico de baixo:</b> o histograma das inclinações se encaixa na curva ` +
     `vermelha que a teoria desenhou antes de as pesquisas serem sorteadas; o traço azul é o intervalo da sua pesquisa.` +
     (n <= 20 ? ` Com 20 alunos o leque é aberto: escolha 1.000 e rode de novo.` : ``);
+  revelado = true; atualizaPainel();
 }
 
 // ---------- a animação: as pesquisas aparecendo uma a uma, na velocidade escolhida, com pausa ----------

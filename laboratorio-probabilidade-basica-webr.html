@@ -90,6 +90,8 @@
 vez. A página mostra as jogadas uma a uma, na velocidade que você escolher, e vai calculando a fração
 de vezes que o resultado apareceu.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Na parte 4 desta página, um monte tem 5 cartas vermelhas e 5 cartas pretas. A página tira duas cartas do monte, sem devolver a primeira, e repete essa retirada n vezes, sempre a partir do monte completo. Considere todas as retiradas, qualquer que tenha sido a cor da primeira carta. A segunda carta é vermelha em cerca de 44%, em cerca de 50% ou em cerca de 56% das retiradas? Escolha n = 10.000 na parte 1. Depois, na parte 4, escolha "Não devolver" e aperte o botão Rodar da própria parte 4. Quando o sorteio terminar, cada um dos dois cartões da parte 4 traz uma frase que começa com a palavra "Aconteceu". Some o primeiro número da frase de um cartão com o primeiro número da frase do outro cartão. Como a página fez 10.000 retiradas, essa soma dividida por 100 é a porcentagem das retiradas em que a segunda carta foi vermelha.</div>
+
 <h2>1. Escolha quantas vezes jogar</h2>
 <div class="ctl"><b>n</b> é o número de jogadas (ou de pares de cartas, na parte 4). O mesmo n vale para as partes 2, 3 e 4.</div>
 <div class="opcoes" id="ns"></div>
@@ -119,6 +121,22 @@ primeira foi vermelha dos casos em que foi preta.</p>
 <div class="ctl">Devolver a primeira carta ao monte antes de tirar a segunda?</div>
 <div class="opcoes texto" id="devolve"></div>
 <div id="parte_cartas"></div>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia a parte do livro sobre probabilidade, que define probabilidade, mostra como somar probabilidades e explica quando dois acontecimentos são independentes.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch2-prob.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, as seções 2.1 e 2.3 do capítulo 2, "Probabilidade". O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página os parâmetros que o exercício indica, isto é, o número n de jogadas, o resultado que a página deve contar na parte 2 e a escolha entre devolver e não devolver a primeira carta na parte 4, aperte Rodar na parte que o exercício indica e compare a sua resposta com o texto "O que a teoria prevê", que aparece nessa parte depois que você aperta Rodar, ou com o número do cartão que o exercício indica.</p>
+<ol>
+  <li>Calcule a chance de sair um número par em uma jogada de um dado. Para isso, some a chance de sair 2, a chance de sair 4 e a chance de sair 6. Depois, calcule quantas vezes deve sair um número par em 1.000 jogadas. Escolha n = 1.000 na parte 1 e "sair um número par" na parte 2, aperte Rodar na parte 2 e espere o sorteio terminar. Compare a chance que você calculou com o texto "O que a teoria prevê". Compare o número de vezes que você calculou com o primeiro número que o cartão "FRAÇÃO DE VEZES QUE SAIU UM NÚMERO PAR" mostra depois da palavra "Aconteceu".</li>
+  <li>Na parte 3, cada jogada é de dois dados. Calcule quantas vezes deve sair 6 nos dois dados em 100 jogadas. Depois, escolha n = 100 na parte 1, aperte Rodar na parte 3 e espere o sorteio terminar. Anote o primeiro número que o cartão "SAIU 6 NOS DOIS DADOS" mostra depois da palavra "Aconteceu". Repita isso mais duas vezes. Explique por que esse número muda de uma vez para a outra.</li>
+  <li>Na parte 4, a página tira duas cartas de um monte com 5 cartas vermelhas e 5 cartas pretas. Suponha que a página não devolve a primeira carta ao monte. Calcule a chance de as duas cartas serem vermelhas. Depois, calcule em quantos de 10.000 pares as duas cartas devem ser vermelhas. Escolha n = 10.000 na parte 1 e "Não devolver" na parte 4, aperte Rodar na parte 4 e espere o sorteio terminar. No cartão "SEGUNDA VERMELHA, QUANDO A PRIMEIRA FOI VERMELHA", o primeiro número depois da palavra "Aconteceu" é o número de pares em que as duas cartas foram vermelhas. Compare esse número com a sua resposta.
+  <details><summary>Ver a resposta do exercício 3</summary><p>A primeira carta é vermelha em 5 de cada 10 pares. Quando a primeira carta é vermelha, sobram 4 cartas vermelhas em 9 cartas, e a segunda carta é vermelha em 4 de cada 9 desses pares. A chance de as duas cartas serem vermelhas é 5/10 × 4/9 = 20/90, ou 22,2%. Em 10.000 pares, as duas cartas devem ser vermelhas em cerca de 2.222 pares. O número que a página mostra muda cada vez que você aperta Rodar. Em cerca de 95 de cada 100 vezes, ele fica entre 2.140 e 2.300.</p></details></li>
+  <li>A chance de sair 6 é 1 em 6. Por isso, o 6 deve sair cerca de 17 vezes em 100 jogadas e cerca de 1.667 vezes em 10.000 jogadas. Escolha n = 100 na parte 1 e "sair 6" na parte 2, aperte Rodar na parte 2 e espere o sorteio terminar. No cartão "FRAÇÃO DE VEZES QUE SAIU 6", o primeiro número depois da palavra "Aconteceu" é o número de vezes em que saiu 6. Calcule a diferença entre esse número e 17. Depois, escolha n = 10.000, aperte Rodar de novo na parte 2, espere o sorteio terminar e calcule a diferença entre o número de vezes em que saiu 6 e 1.667. Com qual n a diferença foi maior? Faça essa comparação mais duas ou três vezes.
+  <details><summary>Ver a resposta do exercício 4</summary><p>Na maioria das vezes, a diferença é maior com 10.000 jogadas. Com 100 jogadas, o 6 costuma sair cerca de 3 vezes a mais ou a menos do que 17. Com 10.000 jogadas, o 6 costuma sair cerca de 30 vezes a mais ou a menos do que 1.667. Mesmo assim, a fração de vezes em que saiu 6 fica mais perto de 16,7% com 10.000 jogadas, porque 30 jogadas são 0,3% de 10.000 jogadas e 3 jogadas são 3% de 100 jogadas. Quando n cresce, o número de vezes em que saiu 6 fica mais longe do número esperado, e a fração de vezes em que saiu 6 fica mais perto de 16,7%.</p></details></li>
+</ol>
+</div></details>
 
 <section class="box">
   <h2 style="margin-top:0">Como citar esta página</h2>
@@ -245,7 +263,6 @@ function seed() { return Math.floor(Math.random() * 100000); }
 // monta os controles e a área de resultado de cada parte
 PARTES.forEach(P => {
   $("parte_" + P.id).innerHTML = `
-    <div class="previsao" id="previsao_${P.id}"></div>
     <div class="botoes">
       <button class="rodar" id="rodar_${P.id}" disabled>carregando o R…</button>
       <button class="sec" id="pausa_${P.id}" disabled>Pausar</button>
@@ -254,11 +271,13 @@ PARTES.forEach(P => {
     </div>
     <div class="aviso" id="aviso_${P.id}"></div>
     <div class="cards" id="cards_${P.id}"></div>
+    <div class="previsao" id="previsao_${P.id}" hidden></div>
     <div class="verifica" id="verifica_${P.id}"></div>
     <canvas class="anim" id="anim_${P.id}"></canvas>
     <details class="lista" id="lista_${P.id}"><summary>Ver a lista ${P.id === "cartas" ? "dos pares de cartas" : "das jogadas"}</summary><pre id="listatxt_${P.id}"></pre></details>
     <details><summary>Ver o código R que está rodando (o código muda quando você muda os parâmetros)</summary><pre id="codigo_${P.id}"></pre></details>`;
   P.dados = null; P.estado = null; P.quadro = null; P.ultimo = 0; P.quadrosLista = 0;
+  P.revelado = false;   // a previsão da teoria só aparece depois que o aluno aperta Rodar nesta parte; mudar um parâmetro esconde a previsão de novo
   $("rodar_" + P.id).addEventListener("click", () => rodar(P));
   $("pausa_" + P.id).addEventListener("click", () => pausar(P));
   $("passo_" + P.id).addEventListener("click", () => { if (P.dados) passoAPasso(P); });
@@ -276,7 +295,7 @@ function montaCards(P) {
   const c = $("cards_" + P.id); c.innerHTML = "";
   P.eventos().forEach((ev, i) => {
     const d = document.createElement("div"); d.className = "card"; d.style.borderColor = ev.cor;
-    d.innerHTML = `<h3 style="color:${ev.cor}">${ev.titulo}</h3><div class="big" id="big_${P.id}_${i}">—</div><p class="nota" id="notacard_${P.id}_${i}">A teoria prevê ${pct(ev.p)}.</p>`;
+    d.innerHTML = `<h3 style="color:${ev.cor}">${ev.titulo}</h3><div class="big" id="big_${P.id}_${i}">—</div><p class="nota" id="notacard_${P.id}_${i}">${P.revelado ? `A teoria prevê ${pct(ev.p)}.` : ``}</p>`;
     c.appendChild(d);
   });
   if (P.extra) { const d = document.createElement("div"); d.className = "card"; d.innerHTML = `<h3>${P.extra.titulo}</h3><div class="faces" id="extra_${P.id}">—</div>`; c.appendChild(d); }
@@ -285,11 +304,12 @@ function atualizaPainel() {
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
   const seg = DURACAO[n] / 1000 / fator;
   $("vel_txt").textContent = `cerca de ${fmt(seg, seg < 10 && Math.abs(seg - Math.round(seg)) > 0.05 ? 1 : 0)} segundos para mostrar as ${fmtInt(n)} jogadas`;
-  PARTES.forEach(P => { $("previsao_" + P.id).innerHTML = P.previsao(); $("codigo_" + P.id).textContent = P.codigoR(); });
+  PARTES.forEach(P => { $("previsao_" + P.id).innerHTML = P.previsao(); $("previsao_" + P.id).hidden = !P.revelado; $("codigo_" + P.id).textContent = P.codigoR(); });
 }
 function reinicia(P) {
   P.dica = null;
   pararQuadro(P); P.dados = null;
+  P.revelado = false; $("previsao_" + P.id).hidden = true;
   montaCards(P);
   $("verifica_" + P.id).innerHTML = ""; $("aviso_" + P.id).textContent = "";
   ["rever", "passo", "pausa"].forEach(b => { $(b + "_" + P.id).disabled = true; }); $("pausa_" + P.id).textContent = "Pausar";
@@ -348,6 +368,7 @@ async function rodar(P) {
     if (P.dados && P.dados.length === n) {
       const fim = preparaEstado(P); avanca(P, fim, n, true);
       $("verifica_" + P.id).innerHTML = P.verifica(fim);
+      P.revelado = true; $("previsao_" + P.id).hidden = false;
       $("rever_" + P.id).disabled = false; $("passo_" + P.id).disabled = false;
       $("cards_" + P.id).scrollIntoView({ behavior: "smooth", block: "start" });
       anima(P);

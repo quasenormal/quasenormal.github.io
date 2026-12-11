@@ -105,6 +105,8 @@ valor, com os parâmetros que você escolheu. Mude um parâmetro e o vermelho mu
 aperta Rodar, o R (o programa de estatística que faz os sorteios) sorteia os <b>n</b> valores que você
 escolheu, um a um, e as barras azuis (a frequência observada) vão se aproximando do vermelho.</p>
 
+<div class="palpite"><b>Antes de apertar Rodar, dê um palpite sobre a resposta da pergunta a seguir.</b> Uma pesquisa entrevista 30 pessoas, e a probabilidade de cada pessoa dizer que vota no candidato é 0,5. Suponha que essa pesquisa seja repetida 1.000 vezes. Em quantas das 1.000 pesquisas você acha que exatamente 15 das 30 pessoas dizem que votam no candidato? Você acha que isso acontece em mais da metade das pesquisas, em cerca de um terço delas ou em menos de um quinto delas? Escolha a distribuição 2, que se chama Binomial, com N = 30, que é o número de pessoas entrevistadas, e p = 0,5, que é a probabilidade de cada pessoa dizer que vota no candidato. Escolha n = 1.000, que é o número de pesquisas, e aperte Rodar. Cada valor que a página sorteia é o número de pessoas, entre as 30, que dizem que votam no candidato. Quando o sorteio terminar, toque na barra azul do valor 15, ou passe o mouse sobre ela. A página mostra quantos dos 1.000 valores sorteados foram iguais a 15. Compare esse número com 500, que é a metade de 1.000, com 333, que é um terço, e com 200, que é um quinto.</div>
+
 <h2>1. Escolha a distribuição</h2>
 <div class="cenarios" id="cenarios"></div>
 
@@ -114,8 +116,6 @@ escolheu, um a um, e as barras azuis (a frequência observada) vão se aproximan
 <h2>3. Escolha quantos valores sortear</h2>
 <div class="ctl"><b>n</b> = quantos valores saem, um a um.</div>
 <div class="opcoes" id="ns"></div>
-
-<div class="previsao" id="previsao"></div>
 
 <div class="botoes">
   <button id="rodar" disabled>carregando o R…</button>
@@ -136,12 +136,28 @@ escolheu, um a um, e as barras azuis (a frequência observada) vão se aproximan
       <div class="big" id="res_dp">—</div>
       <p class="nota" id="nota_dp"></p></div>
   </div>
+  <div class="previsao" id="previsao" hidden></div>
   <div id="verifica"></div>
   <canvas id="anim"></canvas>
   <details class="lista" id="lista"><summary>Ver a lista dos valores sorteados</summary><pre id="lista_txt"></pre></details>
 </div>
 
 <details class="eq"><summary>Para quem quer a fórmula</summary><div id="formula"></div></details>
+
+<details class="estudo" open><summary>Para estudar este assunto: onde ler e exercícios</summary><div>
+<h3>Onde ler</h3>
+<p>BUSSAB, W. O.; MORETTIN, P. A. <i>Estatística Básica</i>. São Paulo: Saraiva. Leia as partes do livro sobre variáveis aleatórias discretas, que só assumem valores separados, como 0, 1 e 2, e sobre variáveis aleatórias contínuas, que assumem qualquer valor de um intervalo.</p>
+<p>Leia, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch2-prob.html" target="_blank" rel="noopener">livro de Probabilidade e Estatística da UFRGS</a>, as seções 2.4 e 2.5 do capítulo 2, "Probabilidade". Leia também, no <a href="https://www.ufrgs.br/probabilidade-estatistica/livro/livro_completo/ch3-distribuicoes.html" target="_blank" rel="noopener">capítulo 3</a>, "Distribuições de Variáveis Aleatórias", a seção 3.1, sobre a Normal, a seção 3.3.1, sobre a Bernoulli, a seção 3.4, sobre a Binomial, e a seção 3.5.2, sobre a Poisson. O livro é gratuito e abre no celular.</p>
+<h3>Exercícios</h3>
+<p>Nos exercícios que pedem uma conta, faça a conta no papel antes de apertar Rodar. Depois, escolha na página a distribuição, os parâmetros e o número n de valores sorteados que o exercício indica, aperte Rodar e compare a sua resposta com o texto "O que a teoria prevê", que aparece depois que você aperta Rodar.</p>
+<ol>
+  <li>Na distribuição Binomial, a média é N × p e o desvio-padrão é a raiz quadrada de N × p × (1 − p). Calcule a média e o desvio-padrão da Binomial com N = 100 e p = 0,1. Depois, escolha a distribuição 2, que se chama Binomial, com N = 100 e p = 0,1. Escolha n = 1.000, aperte Rodar e compare as suas respostas com o texto "O que a teoria prevê".</li>
+  <li>Escolha a distribuição 6, que se chama Normal, com μ = 100 e σ = 15, e escolha n = 10. Aperte Rodar, espere o sorteio terminar e anote o número do cartão "MÉDIA DOS VALORES SORTEADOS". Repita isso mais quatro vezes. Depois, escolha n = 10.000 e anote, do mesmo modo, o número do mesmo cartão em cinco sorteios. Com qual n as cinco médias ficaram mais perto de 100? Explique por que isso acontece.</li>
+  <li>Uma loja recebe, em média, 1 cliente por hora, e o número de clientes que chegam em cada hora tem a distribuição de Poisson com λ = 1. Antes de apertar Rodar, diga se você acha raro a loja passar uma hora inteira sem nenhum cliente. Depois, escolha a distribuição 3, que se chama Poisson, com λ = 1. Escolha n = 1.000 e aperte Rodar. Quando o sorteio terminar, toque na barra azul do valor 0, ou passe o mouse sobre ela, e leia em quantas das 1.000 horas sorteadas não chegou nenhum cliente.</li>
+  <li>Um ônibus passa a cada 20 minutos, e você chega ao ponto sem saber o horário. O tempo que você espera pode ser qualquer valor entre 0 e 20 minutos, e todos os valores têm a mesma chance. Esse tempo tem a distribuição Uniforme com L = 20. Na distribuição Uniforme, a média é L ÷ 2 e o desvio-padrão é L dividido pela raiz quadrada de 12. Calcule a média e o desvio-padrão do tempo que você espera. A página não tem botão para L = 20. Confira a sua conta na resposta abaixo.
+  <details><summary>Ver a resposta do exercício 4</summary><p>A média é 20 ÷ 2 = 10 minutos. A raiz quadrada de 12 vale cerca de 3,464. O desvio-padrão é 20 ÷ 3,464 = 5,77 minutos. Para conferir, escolha a distribuição 4, que se chama Uniforme, com L = 10 e aperte Rodar. O texto "O que a teoria prevê" mostra média 5,00 e desvio-padrão 2,89. Quando L dobra de 10 para 20, a média e o desvio-padrão também dobram.</p></details></li>
+</ol>
+</div></details>
 
 <details><summary>Ver o código R que está rodando (muda com os parâmetros)</summary>
 <pre id="codigoview"></pre></details>
@@ -273,6 +289,8 @@ function montaDist(d) {
   });
   atualizaPainel(); reinicia();
 }
+// a previsão da teoria só aparece depois que o aluno aperta Rodar; mudar um parâmetro esconde a previsão de novo
+let revelado = false;
 function atualizaPainel() {
   document.querySelectorAll("#ns button").forEach(b => b.classList.toggle("ativo", parseInt(b.dataset.v) === n));
   teoria = dist.teoria(valores);
@@ -280,8 +298,9 @@ function atualizaPainel() {
   $("previsao").innerHTML = `<b>O que a teoria prevê:</b> média <b>${fmt(m)}</b> e desvio-padrão <b>${fmt(s)}</b>, calculados ` +
     `antes de sortear. Conforme os sorteios se acumulam, o histograma se aproxima da distribuição teórica, e a média e o ` +
     `desvio-padrão dos valores sorteados se aproximam dos previstos.`;
-  $("nota_media").textContent = `Previsto: ${fmt(m)}.`;
-  $("nota_dp").textContent = `Previsto: ${fmt(s)}.`;
+  $("nota_media").textContent = revelado ? `Previsto: ${fmt(m)}.` : ``;
+  $("nota_dp").textContent = revelado ? `Previsto: ${fmt(s)}.` : ``;
+  $("previsao").hidden = !revelado;
   $("formula").innerHTML = dist.formula(valores);
   $("codigoview").textContent = codigoR();
   atualizaVel();
@@ -295,6 +314,7 @@ function reinicia() {
   pararQuadro();
   dados = null; dica = null;
   $("res_media").textContent = "—"; $("res_dp").textContent = "—";
+  revelado = false; atualizaPainel();
   $("verifica").innerHTML = ""; $("aviso").textContent = "";
   $("repetir").disabled = true; $("passo").disabled = true; $("pausa").disabled = true; $("pausa").textContent = "Pausar";
   estado = preparaEstado(); desenha(estado);
@@ -356,6 +376,7 @@ async function rodar() {
         `são a frequência de cada valor nos sorteios, e em vermelho está a chance que a teoria dá a cada valor. ` +
         (n <= 10 ? `Com 10 valores o histograma ainda não se parece com a distribuição teórica. Escolha 1.000 e rode de novo.` :
                    `Quanto mais sorteios, mais as barras se encaixam no vermelho. Aperte Rodar de novo: os valores sorteados mudam, mas o formato do histograma continua o mesmo.`);
+      revelado = true; atualizaPainel();
       $("repetir").disabled = false; $("passo").disabled = false;
       $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
       anima();
