@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Mínimos quadrados: de onde vem a fórmula — Quase Normal</title>
+<meta name="description" content="A dedução da reta dos mínimos quadrados em cinco passos que o aluno completa, e um exercício com cinco pontos sorteados em que a página confere a resposta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="laboratorio.css">
+<style>
+  .bar { text-decoration: overline; }
+  .formula { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px;
+             margin: 10px 0; font-size: 1.02rem; text-align: center; overflow-x: auto; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 4px; }
+  .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+  .frac > span:last-child { padding: 2px 4px 0; }
+  .passo-box { background: var(--cartao); border: 1px solid var(--borda); border-left: 5px solid var(--azul);
+               border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+  .passo-box h3 { margin: 0 0 4px; font-size: 1rem; color: var(--marinho); }
+  .passo-box p { margin: 6px 0; }
+  .passo-box details { margin-top: 6px; font-size: .95rem; }
+  .passo-box summary, .conta summary { cursor: pointer; color: var(--azul); font-weight: 600; }
+  table.pontos { border-collapse: collapse; margin: 10px 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .95rem; }
+  table.pontos th, table.pontos td { border: 1px solid var(--borda); padding: 5px 10px; text-align: right; background: var(--cartao); }
+  table.pontos th { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; text-align: center; }
+  .rolagem { overflow-x: auto; }
+  .resposta { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; max-width: 420px; margin: 10px 0; }
+  .resposta input { width: 6.5em; font: inherit; padding: 7px 8px; border: 1px solid var(--borda); border-radius: 8px; text-align: right; }
+  #retorno { min-height: 1.5em; margin: 8px 0; font-weight: 600; }
+  #retorno.certo { color: #157347; } #retorno.errado { color: #b02a37; }
+  ol.conta-itens li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="faixa"><div class="faixa-in">
+  <a class="marca" href="./">Quase Normal</a>
+  <span class="passo">Passo 10 de 15 · Econometria</span>
+  <nav class="prox"><a href="laboratorio-mqo-webr.html">&larr; Laboratório dos Mínimos Quadrados</a></nav>
+</div></header>
+<div class="wrap">
+
+<h1>Mínimos quadrados: de onde vem a fórmula</h1>
+<p class="sub">Página de estudo do Laboratório dos Mínimos Quadrados.</p>
+
+<div class="chamada">
+  <p><b>O laboratório mostra que existe uma reta que deixa a soma dos quadrados dos erros menor do que a
+  soma que qualquer outra reta deixa. Esta página mostra como achar essa reta com uma conta.</b></p>
+  <p>Na primeira parte, você deduz a fórmula da reta em cinco passos. Na segunda parte, você usa a
+  fórmula em cinco pontos que a página sorteia, e a página confere a sua resposta.</p>
+</div>
+
+<h2>O ponto de partida</h2>
+<p>Há n pontos, e cada ponto tem um valor de x e um valor de y. O ponto número i tem os valores
+x<sub>i</sub> e y<sub>i</sub>. A reta é y = a + b × x. O número a é a altura em que a reta cruza o
+eixo vertical. O número b é a inclinação da reta. Ele diz quanto a altura da reta muda quando x aumenta 1. A
+reta sobe quando b é positivo e desce quando b é negativo.</p>
+<p>O erro do ponto i é o y do ponto menos a altura da reta no mesmo x. O erro é positivo quando o
+ponto fica acima da reta e negativo quando o ponto fica abaixo dela.</p>
+<div class="formula">e<sub>i</sub> = y<sub>i</sub> − a − b x<sub>i</sub></div>
+<p>A soma dos quadrados dos erros se chama S. O símbolo Σ manda fazer a conta que vem
+depois dele para cada um dos n pontos e somar os n resultados.</p>
+<div class="formula">S = Σ (y<sub>i</sub> − a − b x<sub>i</sub>)²</div>
+<p>A soma muda quando a reta muda, e por isso S depende de a e de b. O método dos mínimos quadrados
+procura o a e o b que deixam S com o menor valor possível. A reta com esse a e esse b se chama reta
+dos mínimos quadrados.</p>
+<p>Derivar S em relação a a quer dizer derivar S tratando b como um número fixo. Derivar S em relação
+a b quer dizer derivar S tratando a como um número fixo. Para o a e o b que deixam S com o menor
+valor, as duas derivadas valem zero. A dedução usa essas duas condições.</p>
+<p class="nota">Faça cada passo no papel antes de abrir a resposta.</p>
+
+<h2>A dedução em cinco passos</h2>
+
+<div class="passo-box">
+  <h3>Passo 1</h3>
+  <p>Derive S em relação a a e iguale a derivada a zero. Escreva o resultado usando os erros
+  e<sub>i</sub>.</p>
+  <details><summary>Ver a resposta do passo 1</summary>
+  <p>A derivada de (y<sub>i</sub> − a − b x<sub>i</sub>)² em relação a a é
+  −2 (y<sub>i</sub> − a − b x<sub>i</sub>). A derivada de S é a soma dessas derivadas.
+  Quando você iguala essa soma a zero e divide os dois lados por −2, o resultado é:</p>
+  <div class="formula">Σ (y<sub>i</sub> − a − b x<sub>i</sub>) = 0, isto é, Σ e<sub>i</sub> = 0</div>
+  <p>Na reta dos mínimos quadrados, a soma dos erros é zero. Os erros positivos dos pontos que ficam
+  acima da reta cancelam os erros negativos dos pontos que ficam abaixo dela.</p>
+  </details>
+</div>
+
+<div class="passo-box">
+  <h3>Passo 2</h3>
+  <p>A média de x se escreve <span class="bar">x</span> e é a soma dos valores de x dividida por n.
+  A média de y se escreve <span class="bar">y</span> e é a soma dos valores de y dividida por n. Use
+  a equação do passo 1 para escrever a em função de b, de <span class="bar">x</span> e de
+  <span class="bar">y</span>.</p>
+  <details><summary>Ver a resposta do passo 2</summary>
+  <p>A soma do passo 1 pode ser separada em três partes: Σ y<sub>i</sub> − n a − b Σ x<sub>i</sub> = 0. A parte n a
+  aparece porque o número a é somado n vezes. Quando você divide os dois lados por n, a equação fica
+  <span class="bar">y</span> − a − b <span class="bar">x</span> = 0. Logo:</p>
+  <div class="formula">a = <span class="bar">y</span> − b <span class="bar">x</span></div>
+  <p>Essa equação diz que a reta dos mínimos quadrados passa pelo ponto que tem x igual a <span class="bar">x</span> e y igual
+  a <span class="bar">y</span>. Quando x vale <span class="bar">x</span>, a altura da reta é a + b <span class="bar">x</span>, que é igual a <span class="bar">y</span>.</p>
+  </details>
+</div>
+
+<div class="passo-box">
+  <h3>Passo 3</h3>
+  <p>Derive S em relação a b e iguale a derivada a zero.</p>
+  <details><summary>Ver a resposta do passo 3</summary>
+  <p>A derivada de (y<sub>i</sub> − a − b x<sub>i</sub>)² em relação a b é
+  −2 x<sub>i</sub> (y<sub>i</sub> − a − b x<sub>i</sub>). Quando você iguala a soma dessas derivadas a
+  zero e divide os dois lados por −2, o resultado é:</p>
+  <div class="formula">Σ x<sub>i</sub> (y<sub>i</sub> − a − b x<sub>i</sub>) = 0, isto é, Σ x<sub>i</sub> e<sub>i</sub> = 0</div>
+  </details>
+</div>
+
+<div class="passo-box">
+  <h3>Passo 4</h3>
+  <p>Na equação do passo 3, troque a por <span class="bar">y</span> − b <span class="bar">x</span>,
+  que é o resultado do passo 2. Depois, isole b.</p>
+  <details><summary>Ver a resposta do passo 4</summary>
+  <p>Depois da troca, y<sub>i</sub> − a − b x<sub>i</sub> fica y<sub>i</sub> − <span class="bar">y</span> + b <span class="bar">x</span> − b x<sub>i</sub>, que é igual a
+  (y<sub>i</sub> − <span class="bar">y</span>) − b (x<sub>i</sub> − <span class="bar">x</span>). A equação
+  do passo 3 fica Σ x<sub>i</sub> (y<sub>i</sub> − <span class="bar">y</span>) − b Σ x<sub>i</sub>
+  (x<sub>i</sub> − <span class="bar">x</span>) = 0. Logo:</p>
+  <div class="formula">b = <span class="frac"><span>Σ x<sub>i</sub> (y<sub>i</sub> − <span class="bar">y</span>)</span><span>Σ x<sub>i</sub> (x<sub>i</sub> − <span class="bar">x</span>)</span></span></div>
+  </details>
+</div>
+
+<div class="passo-box">
+  <h3>Passo 5</h3>
+  <p>Mostre que Σ x<sub>i</sub> (y<sub>i</sub> − <span class="bar">y</span>) é igual a
+  Σ (x<sub>i</sub> − <span class="bar">x</span>)(y<sub>i</sub> − <span class="bar">y</span>). Para isso,
+  use o fato de que a soma Σ (y<sub>i</sub> − <span class="bar">y</span>) é zero. Essa soma é zero porque Σ y<sub>i</sub> é igual a n <span class="bar">y</span>.</p>
+  <details><summary>Ver a resposta do passo 5</summary>
+  <p>A soma Σ (x<sub>i</sub> − <span class="bar">x</span>)(y<sub>i</sub> − <span class="bar">y</span>) é igual a
+  Σ x<sub>i</sub> (y<sub>i</sub> − <span class="bar">y</span>) − <span class="bar">x</span> Σ (y<sub>i</sub> −
+  <span class="bar">y</span>). A última soma é zero, e por isso Σ (x<sub>i</sub> − <span class="bar">x</span>)(y<sub>i</sub> − <span class="bar">y</span>) é igual a
+  Σ x<sub>i</sub> (y<sub>i</sub> − <span class="bar">y</span>). A mesma conta vale para o denominador: Σ (x<sub>i</sub> − <span class="bar">x</span>)² é igual a
+  Σ x<sub>i</sub> (x<sub>i</sub> − <span class="bar">x</span>) − <span class="bar">x</span> Σ (x<sub>i</sub> − <span class="bar">x</span>), e a soma Σ (x<sub>i</sub> − <span class="bar">x</span>) também é zero. Por isso,
+  Σ x<sub>i</sub> (x<sub>i</sub> − <span class="bar">x</span>) é igual a Σ (x<sub>i</sub> − <span class="bar">x</span>)². A fórmula da reta dos mínimos quadrados é:</p>
+  <div class="formula">b = <span class="frac"><span>Σ (x<sub>i</sub> − <span class="bar">x</span>)(y<sub>i</sub> − <span class="bar">y</span>)</span><span>Σ (x<sub>i</sub> − <span class="bar">x</span>)²</span></span>
+  &nbsp;&nbsp;e&nbsp;&nbsp; a = <span class="bar">y</span> − b <span class="bar">x</span></div>
+  </details>
+</div>
+
+<p>A soma S é uma soma de quadrados. Ela nunca é negativa e cresce sem limite quando a reta se afasta
+dos pontos. Por isso, S tem um menor valor e não tem um maior valor. No menor valor, as duas
+derivadas valem zero, e os passos 1 a 5 mostraram que existe uma única reta em que as duas derivadas
+valem zero. Logo, a reta dos mínimos quadrados é a que deixa S com o menor valor.</p>
+
+<h2>Confira no laboratório</h2>
+<p>Abra o <a href="laboratorio-mqo-webr.html">Laboratório dos Mínimos Quadrados</a> e aperte Rodar. O
+cartão "A MENOR SOMA POSSÍVEL" mostra a soma dos quadrados dos erros da reta dos mínimos quadrados. Em
+seguida, mude os dois parâmetros da sua reta, que são a altura em que ela cruza o eixo vertical e a
+inclinação, aperte Rodar de novo e tente deixar o número do cartão "SOMA DAS ÁREAS DA SUA
+RETA" menor do que o número do outro cartão. Você não vai conseguir, porque nenhuma reta deixa
+uma soma menor do que a soma da reta dos mínimos quadrados.</p>
+
+<h2>Use a fórmula: exercício com pontos sorteados</h2>
+<p>A página sorteou os cinco pontos da tabela abaixo. Calcule no papel a inclinação b e o número a
+da reta dos mínimos quadrados desses cinco pontos. Os dois resultados têm no máximo uma casa decimal. Depois de fazer a
+conta, digite os dois resultados e aperte Conferir.</p>
+
+<table class="pontos" id="tabela"></table>
+
+<p>A conta tem seis etapas:</p>
+<ol class="conta-itens">
+  <li>Calcule a média de x e a média de y.</li>
+  <li>Para cada ponto, subtraia a média de x do valor de x e subtraia a média de y do valor de y.
+  Os dois resultados se chamam desvio de x e desvio de y.</li>
+  <li>Para cada ponto, multiplique o desvio de x pelo desvio de y. Depois, some os cinco produtos.</li>
+  <li>Para cada ponto, eleve o desvio de x ao quadrado. Depois, some os cinco quadrados.</li>
+  <li>Divida a soma da etapa 3 pela soma da etapa 4. O resultado é a inclinação b.</li>
+  <li>Multiplique a inclinação b pela média de x e subtraia o resultado da média de y. O resultado
+  é o número a.</li>
+</ol>
+
+<div class="resposta">
+  <label for="rb">A inclinação b:</label><input id="rb" inputmode="decimal" autocomplete="off">
+  <label for="ra">O número a, que é a altura em que a reta cruza o eixo vertical:</label><input id="ra" inputmode="decimal" autocomplete="off">
+</div>
+<div class="botoes">
+  <button id="conferir" class="principal">Conferir</button>
+  <button id="sortear" class="sec">Sortear outros cinco pontos</button>
+</div>
+<div id="retorno" aria-live="polite"></div>
+
+<details class="conta" id="conta"><summary>Ver a conta inteira destes cinco pontos</summary>
+  <div class="rolagem"><table class="pontos" id="tabconta"></table></div>
+  <p id="contatexto"></p>
+</details>
+
+<section class="box">
+  <h2 style="margin-top:0">Como citar esta página</h2>
+  <p style="margin:.3rem 0">
+    FIRMO, Marcio Gold. <i>Mínimos quadrados: de onde vem a fórmula</i>. 2026.
+    Disponível em: https://quasenormal.github.io/estudo-mqo.html
+  </p>
+  <p style="margin:.3rem 0 0">
+    Uso livre para ensino, com citação da autoria; uso comercial não autorizado
+    (<a href="https://github.com/quasenormal/quasenormal.github.io/blob/main/LICENSE">licença</a>).
+  </p>
+</section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => (Math.abs(v) < 5e-7 ? 0 : v).toFixed(d).replace(".", ",").replace(/^-/, "−");
+const inteiro = v => String(v).replace(/^-/, "−");
+const sorteia = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+const BAR = l => `<span class="bar">${l}</span>`;
+let P = null;
+
+// Cinco pontos com x inteiro e consecutivo e com a soma de y divisível por 5.
+// Assim as médias são inteiras, a soma dos quadrados dos desvios de x é 10 e b tem uma casa decimal.
+function novosPontos() {
+  for (;;) {
+    const s = sorteia(1, 5), b0 = [-2, -1, 1, 2, 3][sorteia(0, 4)], a0 = sorteia(3, 9) + (b0 < 0 ? 18 : 0);
+    const x = [0, 1, 2, 3, 4].map(k => s + k);
+    const y = x.map(v => a0 + b0 * v + sorteia(-2, 2));
+    const resto = ((y.reduce((p, q) => p + q, 0) % 5) + 5) % 5;
+    y[4] -= resto <= 2 ? resto : resto - 5;
+    if (y.some(v => v < 0)) continue;
+    const mx = s + 2, my = y.reduce((p, q) => p + q, 0) / 5;
+    const dx = x.map(v => v - mx), dy = y.map(v => v - my);
+    const sxy = dx.reduce((p, q, i) => p + q * dy[i], 0), sxx = dx.reduce((p, q) => p + q * q, 0);
+    if (sxy === 0) continue;
+    const b = sxy / sxx, a = my - b * mx;
+    return { x, y, mx, my, dx, dy, sxy, sxx, b, a };
+  }
+}
+
+function desenha() {
+  $("tabela").innerHTML = `<tr><th>ponto</th><th>x</th><th>y</th></tr>` +
+    P.x.map((v, i) => `<tr><td>${i + 1}</td><td>${v}</td><td>${inteiro(P.y[i])}</td></tr>`).join("");
+  const e = P.x.map((v, i) => P.y[i] - P.a - P.b * v);
+  $("tabconta").innerHTML =
+    `<tr><th>x</th><th>y</th><th>desvio de x</th><th>desvio de y</th><th>produto</th><th>quadrado do desvio de x</th><th>erro</th></tr>` +
+    P.x.map((v, i) => `<tr><td>${v}</td><td>${inteiro(P.y[i])}</td><td>${inteiro(P.dx[i])}</td><td>${inteiro(P.dy[i])}</td>` +
+      `<td>${inteiro(P.dx[i] * P.dy[i])}</td><td>${P.dx[i] * P.dx[i]}</td><td>${fmt(e[i])}</td></tr>`).join("") +
+    `<tr><th colspan="4">soma</th><th>${inteiro(P.sxy)}</th><th>${P.sxx}</th><th>${fmt(e.reduce((p, q) => p + q, 0))}</th></tr>`;
+  $("contatexto").innerHTML =
+    `A média de x é ${P.mx} e a média de y é ${inteiro(P.my)}. A soma dos produtos é ${inteiro(P.sxy)} e a soma dos quadrados ` +
+    `dos desvios de x é ${P.sxx}. A inclinação é b = ${inteiro(P.sxy)} ÷ ${P.sxx} = ${fmt(P.b)}. O número a é ` +
+    `${BAR("y")} − b ${BAR("x")} = ${inteiro(P.my)} − (${fmt(P.b)} × ${P.mx}) = ${fmt(P.a)}. A reta dos mínimos quadrados destes ` +
+    `cinco pontos é y = ${fmt(P.a)} ${P.b < 0 ? "−" : "+"} ${fmt(Math.abs(P.b))} × x. A última coluna da tabela traz o erro de cada ` +
+    `ponto, que é y − a − b × x. A soma dos cinco erros é zero, como o passo 1 da dedução mostrou.`;
+}
+
+function sorteiaExercicio() {
+  P = novosPontos();
+  $("rb").value = ""; $("ra").value = ""; $("retorno").textContent = ""; $("retorno").className = "";
+  $("conta").open = false;
+  desenha();
+}
+
+function le(id) {
+  const t = $(id).value.trim().replace("−", "-").replace(",", ".");
+  return t === "" || isNaN(Number(t)) ? null : Number(t);
+}
+
+function confere() {
+  const rb = le("rb"), ra = le("ra"), R = $("retorno");
+  if (rb === null || ra === null) {
+    R.className = "errado"; R.textContent = "Digite a inclinação b e o número a antes de apertar Conferir."; return;
+  }
+  const okB = Math.abs(rb - P.b) < 0.011, okA = Math.abs(ra - P.a) < 0.011;
+  if (okB && okA) {
+    R.className = "certo";
+    R.textContent = `As duas respostas estão certas. A reta dos mínimos quadrados destes cinco pontos é y = ${fmt(P.a)} ${P.b < 0 ? "−" : "+"} ${fmt(Math.abs(P.b))} × x.`;
+  } else if (okB) {
+    R.className = "errado";
+    R.textContent = "A inclinação b está certa, e o número a está errado. Refaça a etapa 6 da conta.";
+  } else if (okA) {
+    R.className = "errado";
+    R.textContent = "O número a está certo, e a inclinação b está errada. A conta do número a usa a inclinação b. Confira se você digitou a inclinação com o mesmo sinal e o mesmo valor que achou na etapa 5.";
+  } else {
+    R.className = "errado";
+    R.textContent = "As duas respostas estão erradas. Refaça a conta a partir da etapa 1. Se o erro continuar, abra a conta inteira, que fica logo abaixo.";
+  }
+}
+
+$("conferir").addEventListener("click", confere);
+$("sortear").addEventListener("click", sorteiaExercicio);
+["rb", "ra"].forEach(id => $(id).addEventListener("keydown", ev => { if (ev.key === "Enter") confere(); }));
+sorteiaExercicio();
+</script>
+</body>
+</html>
